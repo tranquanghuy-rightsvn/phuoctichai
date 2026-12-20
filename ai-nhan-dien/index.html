@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nhận diện di tích bằng ảnh – Hương Xưa Làng Cổ Phước Tích</title>
 <meta name="description" content="Nhận diện nhà rường, đình làng, miếu cây thị, chùa và gốm Phước Tích bằng một tấm ảnh chụp từ điện thoại.">
-<link rel="icon" href="assets/favicon.png">
+<link rel="icon" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
 <header id="site-header"></header>
 <main id="main">
 
-<section class="page-hero" style="background-image:url('assets/img/PT-NR-001_15.webp')">
+<section class="page-hero" style="background-image:url('/assets/img/PT-NR-001_15.webp')">
   <div class="wrap">
-    <div class="crumbs"><a href="./">Trang chủ</a> / Nhận diện di tích</div>
+    <div class="crumbs"><a href="/">Trang chủ</a> / Nhận diện di tích</div>
     <h1>Đây là di tích nào?</h1>
     <p>Đứng trước một ngôi nhà, một mái đình hay một chiếc chum gốm mà chưa biết tên? Chụp một tấm ảnh, trang sẽ mở đúng hồ sơ cho bạn đọc.</p>
   </div>
@@ -74,23 +74,23 @@
         <li>Chụp lúc đủ sáng, tránh đứng ngược nắng.</li>
         <li>Với đồ gốm, để món đồ chiếm gần hết khung hình.</li>
       </ul>
-      <p>Nếu ảnh chưa giống di tích nào, trang sẽ nói “chưa nhận ra” thay vì đoán bừa. Khi đó bạn có thể mở <a href="ban-do-so">sơ đồ làng</a> hoặc bấm con dấu góc phải để hỏi.</p>
+      <p>Nếu ảnh chưa giống di tích nào, trang sẽ nói “chưa nhận ra” thay vì đoán bừa. Khi đó bạn có thể mở <a href="/ban-do-so/">sơ đồ làng</a> hoặc bấm con dấu góc phải để hỏi.</p>
     </div>
-    <figure class="photo-tall"><img src="assets/img/web-dap-xe-qua-dinh.webp" alt="Du khách đạp xe qua đình làng Phước Tích" loading="lazy"></figure>
+    <figure class="photo-tall"><img src="/assets/img/web-dap-xe-qua-dinh.webp" alt="Du khách đạp xe qua đình làng Phước Tích" loading="lazy"></figure>
   </div>
 </section>
 
 </main>
 <footer id="site-footer"></footer>
-<script src="assets/js/data.js"></script>
-<script src="assets/js/main.js"></script>
-<script src="assets/js/chat.js"></script>
+<script src="/assets/js/data.js"></script>
+<script src="/assets/js/main.js"></script>
+<script src="/assets/js/chat.js"></script>
 <script>
 document.getElementById('classes').innerHTML = HERITAGE.filter(h => h.refs.length).map(h =>
   `<li><b>${h.name}</b> – ${h.ai} <a href="${h.slug}">Xem hồ sơ</a></li>`).join('');
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js"></script>
-<script src="assets/js/scanner.js"></script>
+<script src="/assets/js/scanner.js"></script>
 </body>
 </html>

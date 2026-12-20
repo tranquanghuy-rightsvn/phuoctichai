@@ -3,31 +3,27 @@
 Website tĩnh (HTML/CSS/JS thuần, không cần build).
 
 ## Chạy thử
-Trang dùng URL không đuôi `.html` (ví dụ `/tour`, `/nha-ruong`), nên cần máy chủ có hỗ trợ, không mở trực tiếp file://:
+Mỗi trang là một thư mục có `index.html`, nên URL có dạng `/tour/`, `/nha-ruong/` (có dấu `/` ở cuối) trên mọi hosting tĩnh, không cần cấu hình thêm. Không mở trực tiếp bằng file://:
 
 ```bash
 cd website
-python3 serve.py
+python3 -m http.server 8765
 # mở http://localhost:8765
 ```
 
-Khi đưa lên mạng:
-- **Apache / hosting cPanel:** file `.htaccess` đã có sẵn.
-- **Vercel:** file `vercel.json` (`cleanUrls`) đã có sẵn.
-- **Netlify, GitHub Pages:** tự hỗ trợ, không cần cấu hình.
-- **Nginx:** thêm `try_files $uri $uri.html $uri/ =404;` vào khối `location /`.
+Đường dẫn ảnh/CSS/JS bắt đầu bằng `/assets/`, nên trang cần đặt ở **gốc tên miền** (ví dụ `huongxuaphuoctich.vn/`, không phải `tenmien.vn/thu-muc-con/`).
 Camera điện thoại và "Vị trí của tôi" chỉ chạy trên **https** (hoặc localhost). Có thể deploy lên GitHub Pages / Netlify / Vercel bằng cách upload nguyên thư mục.
 
 ## Các trang
 | File | Nội dung |
 |---|---|
-| index.html | Trang chủ tổng quan |
-| gioi-thieu.html | Lịch sử làng |
-| ai-nhan-dien.html | AI Scanner (TensorFlow.js MobileNet, chạy trên trình duyệt) |
-| ho-so-di-san.html | Danh mục hồ sơ |
-| nha-ruong / dinh-lang / mieu-cay-thi / chua-phuoc-buu / gom-phuoc-tich / lo-gom-ngo-xom .html | 6 hồ sơ chi tiết |
-| ban-do-so.html | Bản đồ số + lộ trình |
-| tro-ly-ai.html | Trợ lý ảo |
+| index/ | Trang chủ tổng quan |
+| gioi-thieu/ | Lịch sử làng |
+| ai-nhan-dien/ | AI Scanner (TensorFlow.js MobileNet, chạy trên trình duyệt) |
+| ho-so-di-san/ | Danh mục hồ sơ |
+| nha-ruong / dinh-lang / mieu-cay-thi / chua-phuoc-buu / gom-phuoc-tich / lo-gom-ngo-xom (thư mục) | 6 hồ sơ chi tiết |
+| ban-do-so/ | Bản đồ số + lộ trình |
+| tro-ly-ai/ | Trợ lý ảo |
 
 ## Cập nhật dữ liệu
 Toàn bộ dữ liệu di sản nằm ở `assets/js/data.js`:

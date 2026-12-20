@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sơ đồ làng – Các điểm tham quan làng cổ Phước Tích</title>
+<meta name="description" content="Sơ đồ làng cổ Phước Tích: các di tích theo màu, khoảng cách, chỉ đường GPS và lộ trình tham quan gợi ý.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main id="main">
+<section class="page-hero" style="background-image:url('assets/img/ben-nuoc-1.webp')">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Trang chủ</a> / Sơ đồ làng</div>
+    <h1>Sơ đồ làng</h1>
+    <p>Bấm vào từng ghim để xem tóm tắt di tích, quãng đường đi bộ từ cổng làng và chỉ đường.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap map-layout">
+    <div>
+      <div class="map-frame" id="map" aria-label="Sơ đồ điểm tham quan làng cổ Phước Tích">
+        <div class="map-stage"><img src="assets/img/so-do-tham-quan.webp" alt="Sơ đồ điểm tham quan làng cổ Phước Tích" draggable="false"></div>
+        <div class="popup" role="dialog" aria-live="polite"></div>
+        <div class="map-ctrl">
+          <button type="button" data-zoom="in" aria-label="Phóng to">+</button>
+          <button type="button" data-zoom="out" aria-label="Thu nhỏ">−</button>
+          <button type="button" data-zoom="reset" aria-label="Về toàn cảnh">⤢</button>
+          <button type="button" class="me" data-me aria-label="Vị trí của tôi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg></button>
+        </div>
+      </div>
+      <p id="me-out" style="margin-top:12px;font-size:.9rem;color:var(--muted)">Mẹo: cuộn chuột hoặc chụm hai ngón để phóng to, kéo để di chuyển sơ đồ.</p>
+    </div>
+    <aside>
+      <h2 style="margin-top:0;font-size:1.3rem">Điểm di sản tiêu biểu</h2>
+      <ul class="legend" id="legend"></ul>
+      <div class="callout" style="margin-top:18px;font-size:.88rem"><b>Quy ước màu ghim:</b> xanh ngọc – Cây thị di sản · cam đất – Gốm · nâu gỗ – Nhà rường · đỏ son – Đình làng · vàng nghệ – Chùa cổ.</div>
+    </aside>
+  </div>
+</section>
+
+<section class="alt" id="lo-trinh">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2>Lộ trình khám phá làng cổ (2–3 giờ)</h2>
+      <p class="lead">Đi bộ hoặc đạp xe theo vòng khép kín, bắt đầu từ cổng làng phía Tây. Mã điểm tương ứng với sơ đồ phía trên.</p></div>
+    <div class="split">
+      <ol class="route">
+        <li><b>Nhà rường R05 – Lương Thanh Bạch &amp; R06 – Lê Thị Hoa</b><small>Mở đầu bằng không gian 3 gian 2 chái, bình phong – bể cạn và hàng rào chè tàu.</small></li>
+        <li><b>Lò gốm D06</b><small>Xem lò sấp (lò cóc), khu trưng bày và trải nghiệm tự tay nặn gốm.</small></li>
+        <li><b>Cụm nhà rường R09 – R11</b><small>Khu nhà rường dày đặc nhất làng: Đoàn Thị Nguyệt, Lương Thanh Thị Loan, Hồ Văn Thuyên.</small></li>
+        <li><b>Miếu Đôi Cũ D02 &amp; Miếu Cây Thị D05</b><small>Cây thị hơn 500 năm tuổi – Cây Di sản Việt Nam.</small></li>
+        <li><b>Chùa Phước Bửu D01</b><small>Cổng tam quan rêu phong, không gian thanh tịnh.</small></li>
+        <li><b>Đình làng Phước Tích D04 – bên hồ Hà Trì</b><small>Bình phong long mã, mái đình lưỡng long triều nguyệt.</small></li>
+        <li><b>Miếu Ông Cọp D11</b><small>Kết thúc hành trình ở phía Bắc, gần làng Phú Xuân.</small></li>
+      </ol>
+      <div>
+        <img src="assets/img/ben-nuoc-2.webp" alt="Bến nước cổ bên sông Ô Lâu" loading="lazy" style="border-radius:16px;box-shadow:var(--shadow)">
+        <div class="callout" style="margin-top:16px"><b>Lưu ý khi tham quan:</b> nhiều nhà rường là nhà ở của người dân – vui lòng xin phép trước khi vào, giữ trật tự và không chạm vào đồ thờ.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal"><h2>Vị trí làng cổ trên Google Maps</h2>
+      <p class="lead">Làng cổ Phước Tích, phường Phong Dinh, thành phố Huế – cách trung tâm Huế khoảng 40 km về phía Bắc: theo Quốc lộ 1A, rẽ vào Quốc lộ 49B rồi qua cầu sông Ô Lâu.</p></div>
+    <div class="video"><iframe title="Bản đồ Google làng cổ Phước Tích" src="https://www.google.com/maps?q=L%C3%A0ng%20c%E1%BB%95%20Ph%C6%B0%E1%BB%9Bc%20T%C3%ADch%2C%20Hu%E1%BA%BF&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+  </div>
+</section>
+
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/chat.js"></script>
+<script src="assets/js/map.js"></script>
+</body>
+</html>

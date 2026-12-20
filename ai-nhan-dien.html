@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nhận diện di tích bằng ảnh – Hương Xưa Làng Cổ Phước Tích</title>
+<meta name="description" content="Nhận diện nhà rường, đình làng, miếu cây thị, chùa và gốm Phước Tích bằng một tấm ảnh chụp từ điện thoại.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main id="main">
+
+<section class="page-hero" style="background-image:url('assets/img/PT-NR-001_15.webp')">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Trang chủ</a> / Nhận diện di tích</div>
+    <h1>Đây là di tích nào?</h1>
+    <p>Đứng trước một ngôi nhà, một mái đình hay một chiếc chum gốm mà chưa biết tên? Chụp một tấm ảnh, trang sẽ mở đúng hồ sơ cho bạn đọc.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Chụp hoặc chọn một bức ảnh</h2>
+      <p class="lead">Hướng điện thoại về phía công trình hoặc hiện vật gốm, hay chọn ảnh có sẵn trong máy. Ảnh chỉ xử lý ngay trên máy bạn.</p>
+    </div>
+    <div class="scanner">
+      <div>
+        <div class="viewfinder" id="viewfinder">
+          <div class="vf-empty" id="vf-empty"><div><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 8"/></svg><br><b>Chưa có ảnh</b><br><small>Chọn ảnh mẫu, tải ảnh lên hoặc mở camera</small></div></div>
+          <img id="vf-img" alt="Ảnh đang phân tích" hidden>
+          <video id="vf-video" playsinline muted hidden></video>
+          <div class="vf-label" id="vf-label"></div>
+        </div>
+        <div class="cam-actions">
+          <button class="btn btn-jade" id="cam" type="button">Mở camera</button>
+          <button class="btn btn-primary" id="snap" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Chụp ảnh này</button>
+        </div>
+        <p class="status" id="status" role="status">Đang chuẩn bị…</p>
+      </div>
+      <div>
+        <label class="upload" id="drop" for="file">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>
+          <b>Chọn ảnh trong máy</b>
+          <small>Ảnh JPG, PNG hoặc WebP</small>
+          <input type="file" id="file" accept="image/jpeg,image/png,image/webp" capture="environment" class="sr-only">
+        </label>
+        <p style="margin:18px 0 6px;font-weight:600;color:var(--brown)">Hoặc thử với một ảnh chụp trong làng:</p>
+        <div class="quick" id="quick"></div>
+        <div class="result" id="result" hidden aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="field-soot">
+  <div class="wrap">
+    <h2>Trang nhận ra được những gì?</h2>
+    <p class="lead" style="max-width:60ch">Trang đối chiếu ảnh của bạn với ảnh tư liệu chụp tại làng, nên nhận ra tốt nhất năm nhóm di tích dưới đây.</p>
+    <ul class="plain-list" id="classes" style="margin-top:28px"></ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div>
+      <h2>Để ảnh dễ nhận ra hơn</h2>
+      <ul>
+        <li>Chụp cả công trình, thấy rõ mái và mặt tiền.</li>
+        <li>Chụp lúc đủ sáng, tránh đứng ngược nắng.</li>
+        <li>Với đồ gốm, để món đồ chiếm gần hết khung hình.</li>
+      </ul>
+      <p>Nếu ảnh chưa giống di tích nào, trang sẽ nói “chưa nhận ra” thay vì đoán bừa. Khi đó bạn có thể mở <a href="ban-do-so.html">sơ đồ làng</a> hoặc bấm con dấu góc phải để hỏi.</p>
+    </div>
+    <figure class="photo-tall"><img src="assets/img/web-dap-xe-qua-dinh.webp" alt="Du khách đạp xe qua đình làng Phước Tích" loading="lazy"></figure>
+  </div>
+</section>
+
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/chat.js"></script>
+<script>
+document.getElementById('classes').innerHTML = HERITAGE.filter(h => h.refs.length).map(h =>
+  `<li><b>${h.name}</b> – ${h.ai} <a href="${h.slug}">Xem hồ sơ</a></li>`).join('');
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js"></script>
+<script src="assets/js/scanner.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Di tích làng cổ Phước Tích – Hương Xưa Làng Cổ</title>
+<meta name="description" content="6 hồ sơ di sản làng cổ Phước Tích: nhà rường, đình làng, miếu cây thị, chùa Phước Bửu, gốm Phước Tích và lò gốm – không gian làng.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main id="main">
+
+<section class="page-hero" style="background-image:url('assets/img/PT-NR-001_12.webp')">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Trang chủ</a> / Di tích</div>
+    <h1>Di tích trong làng</h1>
+    <p>Năm nhóm di tích chính và không gian lò gốm, ngõ xóm. Mỗi nơi có hồ sơ riêng: lịch sử, kiến trúc, ảnh tư liệu, video, tọa độ và mã QR.</p>
+  </div>
+</section>
+
+<section class="flush">
+  <div class="wrap section-head">
+    <div class="filter" role="group" aria-label="Lọc theo loại">
+      <button class="on" data-f="all">Tất cả</button>
+      <button data-f="kien-truc">Nhà cửa</button>
+      <button data-f="tam-linh">Đình, chùa, miếu</button>
+      <button data-f="lang-nghe">Nghề gốm</button>
+    </div>
+  </div>
+  <div class="sites" id="sites"></div>
+</section>
+
+<section class="field-soot">
+  <div class="wrap split">
+    <div>
+      <h2>Mỗi hồ sơ có gì?</h2>
+      <p class="lead">Ở mỗi di tích, bạn sẽ thấy tấm biển nhỏ có mã QR. Quét mã là mở đúng hồ sơ này trên điện thoại.</p>
+    </div>
+    <ul class="plain-list">
+      <li><b>Mã di tích</b> theo dạng PT-NR-001, in trên biển và sơ đồ làng</li>
+      <li><b>Lịch sử</b>: niên đại, người dựng, những lần trùng tu</li>
+      <li><b>Kiến trúc, nghệ thuật</b>: kết cấu, vật liệu, hoa văn</li>
+      <li><b>Ảnh tư liệu và video</b> từ thực địa và báo chí</li>
+      <li><b>Tọa độ</b> để chỉ đường, kèm <b>mã QR</b> để chia sẻ</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/chat.js"></script>
+<script>
+const TYPE = { 'PT-NR': 'kien-truc', 'PT-DL': 'tam-linh', 'PT-MT': 'tam-linh', 'PT-CC': 'tam-linh', 'PT-GM': 'lang-nghe', 'PT-LG': 'lang-nghe' };
+const sites = document.getElementById('sites');
+sites.innerHTML = HERITAGE.map(h => `
+  <article class="site-row" data-t="${TYPE[h.code]}">
+    <a class="site-img" href="${h.slug}" tabindex="-1" aria-hidden="true"><img src="${h.cover}" alt="" loading="lazy"><span class="chip">${h.code.replace('PT-', '')}</span></a>
+    <div class="site-txt"><h3>${h.name}</h3><p>${h.summary}</p><a class="btn btn-ghost btn-sm" href="${h.slug}">Xem hồ sơ ${h.id}</a></div>
+  </article>`).join('');
+document.querySelector('.filter').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('.filter button').forEach(x => x.classList.toggle('on', x === b));
+  sites.querySelectorAll('.site-row').forEach(c => (c.hidden = b.dataset.f !== 'all' && c.dataset.t !== b.dataset.f));
+});
+</script>
+</body>
+</html>

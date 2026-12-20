@@ -1,0 +1,107 @@
+/* Trợ lý ảo Phước Tích: trả lời CHỈ từ kho tư liệu đã kiểm duyệt bên dưới (không bịa).
+   shortcut: so khớp từ khóa phía trình duyệt, đủ cho kho ~25 mục; khi cần hiểu câu hỏi tự do hơn thì nối API LLM có RAG trên chính kho này. */
+(() => {
+  const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase();
+  const KB = [
+    { k: ['lich su lang', 'lich su', 'thanh lap', 'lap lang', 'nam nao', 'ai lap', 'khai canh', 'hoang minh hung', 'nguon goc', 'boi ai', '1470', 'le thanh tong'], src: 'Lịch sử làng cổ',
+      a: '<p>Làng cổ Phước Tích được thành lập vào <b>năm 1470</b>, dưới triều vua <b>Lê Thánh Tông</b>.</p><p>Người khai canh là ngài thủy tổ <b>Hoàng Minh Hùng</b> (gốc ở Nghệ An), cùng các dòng họ tiên phong đến khai khẩn, lập nghiệp bên dòng sông Ô Lâu. Nghề gốm cũng ra đời gần như song hành với buổi đầu lập làng.</p>' },
+    { k: ['ten goi', 'ten lang', 'phuc giang', 'hoang giang', 'doi ten', 'y nghia ten', 'tai sao goi'], src: 'Lịch sử làng cổ',
+      a: '<p>Tên làng thay đổi qua ba thời kỳ:</p><ul><li><b>Phúc Giang</b> – tên ban đầu, nghĩa là “vùng đất phúc bên dòng sông”.</li><li><b>Hoàng Giang</b> – đổi tên dưới thời chúa Nguyễn.</li><li><b>Phước Tích</b> – chính thức từ triều vua Gia Long, hàm ý mong con cháu đời sau luôn <i>tích tụ phúc đức</i>, bình an và thịnh vượng.</li></ul>' },
+    { k: ['o dau', 'vi tri', 'dia chi', 'nam o', 'thuy bao', 'song o lau', 'dia the', 'phong dinh', 'phong hoa', 'phong dien', 'bao xa', 'cach hue', 'duong di', 'di the nao', 'cach di', 'den lang'], src: 'Lịch sử làng cổ',
+      a: '<p>Làng nằm bên dòng <b>sông Ô Lâu</b> hiền hòa, nay thuộc <b>phường Phong Dinh, thành phố Huế</b> (trước đây là xã Phong Hòa, huyện Phong Điền, tỉnh Thừa Thiên Huế), cách trung tâm Huế khoảng 40 km về phía Bắc theo Quốc lộ 1A.</p><p>Làng có địa thế <b>“thủy bao”</b> – sông bao bọc ba mặt – tạo nên không gian biệt lập, yên bình. Bạn có thể xem vị trí các điểm trên <a href="ban-do-so.html">Bản đồ số</a>.</p>' },
+    { k: ['di tich quoc gia', 'cong nhan', 'xep hang', '2009', 'duong lam', 'cap quoc gia', 'danh hieu'], src: 'Hồ sơ Nhà rường PT-NR-001',
+      a: '<p>Năm <b>2009</b>, làng cổ Phước Tích được Bộ Văn hóa, Thể thao và Du lịch xếp hạng <b>Di tích Kiến trúc Nghệ thuật cấp Quốc gia</b>.</p><p>Đây là ngôi làng cổ <b>thứ hai tại Việt Nam</b> (sau Đường Lâm – Hà Nội) được công nhận danh hiệu này, nhờ bảo tồn gần như nguyên vẹn kiến trúc nhà rường truyền thống cùng cảnh quan làng quê bên sông.</p>' },
+    { k: ['tien cung', 'tien vua', 'trieu nguyen', 'vi sao gom', 'tai sao gom', 'dang vua', 'noi phu', 'ngu thien', 'nau com'], src: 'Hồ sơ Gốm PT-GM-001',
+      a: '<p>Gốm Phước Tích được triều Nguyễn tuyển chọn làm vật phẩm tiến cung (thế kỷ XIX) vì:</p><ul><li><b>Gốm sành không men đanh chắc</b>, gõ vang như chuông, không rò rỉ nước.</li><li><b>Giữ nhiệt cực tốt</b>, giúp thức ăn giữ trọn hương vị nguyên bản và lâu thiu.</li><li><b>An toàn cho sức khỏe</b> vì làm hoàn toàn từ đất sét tự nhiên ven sông Ô Lâu.</li></ul><p>Nổi bật nhất là chiếc <b>om đất nung dùng để nấu cơm ngự thiện</b> dâng vua hằng ngày tại Đại Nội. <a href="gom-phuoc-tich.html">Xem hồ sơ Gốm →</a></p>' },
+    { k: ['ky thuat', 'lam gom', 'dat set', 'lo sap', 'lo coc', 'nung', 'khong men', 'cui', 'dac trung gom', 'mau gom', 'quy trinh'], src: 'Hồ sơ Gốm PT-GM-001',
+      a: '<p>Đặc trưng kỹ thuật gốm Phước Tích:</p><ul><li><b>Nguyên liệu:</b> đất sét dẻo mịn khai thác ở vùng trũng dọc sông Ô Lâu.</li><li><b>Lò nung:</b> lò sấp (lò cóc) đốt bằng củi rừng ở nhiệt độ cao, liên tục nhiều ngày đêm.</li><li><b>Thành phẩm:</b> không tráng men nhưng có độ bóng tự nhiên, màu nâu sẫm, đỏ gạch, đỏ tím hoặc xám tro; gõ vào vang đanh như chuông.</li></ul>' },
+    { k: ['san pham', 'do gom', 'om', 'nieu', 'chum', 'vai', 'binh voi', 'am sac thuoc', 'ghe', 'mua gom', 'loai gom'], src: 'Hồ sơ Gốm PT-GM-001',
+      a: '<p>Dòng sản phẩm tiêu biểu chủ yếu là đồ gia dụng và đồ thờ tự: <b>om, niêu, nồi, ấm sắc thuốc, chum, vại, ghè, bình vôi, đèn dầu…</b></p><p>Hiện nay làng vẫn duy trì các lò gốm phục dựng và khu <b>trải nghiệm làm gốm</b> để du khách tự tay nặn sản phẩm.</p>' },
+    { k: ['lich su gom', 'nghe gom', 'bao nhieu nam', 'mai mot', 'phuc dung', 'phuc hung', 'gom phuoc tich'], src: 'Hồ sơ Gốm PT-GM-001',
+      a: '<p>Nghề gốm Phước Tích có lịch sử <b>hơn 500 năm</b>:</p><ul><li><b>Khởi nguồn (cuối thế kỷ XV):</b> ra đời khoảng năm 1470 cùng buổi đầu lập làng.</li><li><b>Hoàng kim (thế kỷ XIX):</b> được chọn tiến cung triều Nguyễn, giao thương khắp xứ Thuận Hóa – Phú Xuân.</li><li><b>Bảo tồn (thế kỷ XX – nay):</b> sau giai đoạn mai một vì đồ gia dụng công nghiệp, các nghệ nhân cùng chính quyền đã phục dựng lò nung thủ công gắn với du lịch và giáo dục di sản.</li></ul>' },
+    { k: ['nha ruong', 'khac biet', 'diem gi', 'dac sac', 'doc dao'], src: 'Hồ sơ Nhà rường PT-NR-001',
+      a: '<p>Nhà rường cổ Phước Tích khác biệt ở 4 điểm:</p><ul><li><b>Khung gỗ không dùng đinh:</b> toàn bộ ghép bằng mộng và chốt gỗ (mộng thắt, mộng én), đàn hồi tốt trước bão, dễ tháo lắp khi tu sửa.</li><li><b>Mái ngói liệt 2–3 lớp:</b> tạo đệm khí cách nhiệt – mát mùa hè, ấm mùa đông.</li><li><b>Bố cục 3 gian 2 chái</b> theo nguyên tắc “trong tôn ngoài ti”.</li><li><b>Không tường rào:</b> ranh giới giữa các nhà là hàng chè tàu cắt tỉa vuông vức.</li></ul><p><a href="nha-ruong.html">Xem hồ sơ Nhà rường →</a></p>' },
+    { k: ['bao nhieu nha', 'so luong', '27', 'nien dai', 'tho moc', 'my xuyen', 'luong thanh hien'], src: 'Hồ sơ Nhà rường PT-NR-001',
+      a: '<p>Làng hiện còn lưu giữ <b>27 ngôi nhà rường cổ</b> có niên đại từ <b>100 đến hơn 200 năm</b>, hình thành rực rỡ nhất từ thế kỷ XVIII đến đầu thế kỷ XX.</p><p>Nhờ kinh tế nghề gốm phát đạt, các gia tộc mời thợ mộc tài hoa – đặc biệt từ <b>làng Mỹ Xuyên</b> kế cận – về dựng nhà. Tiêu biểu là nhà rường ông Lương Thanh Hiền.</p>' },
+    { k: ['khung', 'go mit', 'kien kien', 'mong', 'khong dung dinh', 'cot keo', 'chong ruong', 'gia thu', 'loai go'], src: 'Kiến trúc nhà rường',
+      a: '<p>Bộ khung (cột, kèo, xuyên, trính, đòn tay) làm chủ yếu từ <b>gỗ mít</b> hoặc <b>gỗ kiền kiền</b> – dẻo dai, chịu lực tốt, kháng mối mọt tự nhiên.</p><p>Kết cấu vì kèo <b>chồng rường – giả thủ</b>, ghép nối hoàn toàn bằng mộng và chốt gỗ, <b>không dùng đinh sắt</b>.</p>' },
+    { k: ['mai', 'ngoi liet', 'lop ngoi', 'cach nhiet', 'do doc', 'bo noc'], src: 'Kiến trúc nhà rường',
+      a: '<p>Mái nhà rường dốc lớn, chảy xuôi về bốn phía giúp thoát nước mưa nhanh và giảm áp lực gió bão.</p><p>Mái lợp <b>ngói liệt</b> – ngói đất nung mỏng, chữ nhật dẹt, không gờ móc – xếp chồng <b>2–3 lớp</b> trên rui mè gỗ, tạo đệm không khí cách nhiệt. Bờ nóc, bờ quyết đắp nổi rồng, phượng, hoa lá hoặc chữ Thọ.</p>' },
+    { k: ['3 gian', 'ba gian', 'hai chai', '2 chai', 'bo cuc', 'mat bang', 'gian giua', 'trong ton ngoai ti', 'phong ngu'], src: 'Kiến trúc nhà rường',
+      a: '<p>Kiểu nhà phổ biến nhất là <b>3 gian 2 chái</b>, chia công năng theo nguyên tắc “trong tôn ngoài ti”:</p><ul><li><b>Gian giữa:</b> trang nghiêm nhất, đặt bàn thờ tổ tiên, phía trước kê phản gỗ tiếp khách quý.</li><li><b>Hai gian bên:</b> tiếp khách thường, sinh hoạt chung, kê sập gụ, trường kỷ.</li><li><b>Hai chái (Đông – Tây):</b> ngăn bằng vách gỗ, làm phòng ngủ và nơi cất giữ lương thực, tài sản.</li></ul>' },
+    { k: ['cua', 'ban khoa'], src: 'Kiến trúc nhà rường',
+      a: '<p>Mặt tiền nhà rường dùng hệ <b>cửa “bàn khoa”</b> – cửa gỗ ghép có thể tháo rời từng cánh hoặc mở toàn bộ để đón gió, ánh sáng từ khu vườn, xóa nhòa ranh giới giữa nội thất và thiên nhiên.</p>' },
+    { k: ['che tau', 'hang rao', 'tuong rao', 'ngo xom', 'canh quan'], src: 'Kiến trúc nhà rường',
+      a: '<p>Điểm độc đáo nhất của Phước Tích là <b>không có tường rào bê tông</b>. Ranh giới giữa các nhà là những <b>hàng chè tàu</b> cắt tỉa vuông vức, xanh mướt nối dài khắp ngõ xóm.</p>' },
+    { k: ['phong thuy', 'huong nha', 'binh phong', 'be can', 'minh duong', 'vuon', 'thanh tra'], src: 'Kiến trúc nhà rường',
+      a: '<ul><li><b>Hướng nhà:</b> chủ yếu Nam hoặc Đông Nam, nhìn ra sông Ô Lâu để đón gió mát, tránh nắng Tây và gió mùa Đông Bắc.</li><li><b>Bình phong:</b> đắp nổi tứ linh, cuốn thư hoặc chữ Thọ, có vai trò “tàng phong tụ khí”.</li><li><b>Bể cạn:</b> hòn non bộ thu nhỏ trước bình phong, tượng trưng yếu tố Thủy, mang sinh khí.</li><li><b>Vườn:</b> thanh trà, mít, cau, trầu không… vừa tạo bóng mát vừa là sinh kế.</li></ul>' },
+    { k: ['dinh', 'dinh lang', 'thanh hoang', 'ky yen', 'le hoi', 'sac phong'], src: 'Hồ sơ Đình làng PT-DL-001',
+      a: '<p><b>Đình làng Phước Tích</b> được xây dựng từ buổi đầu lập làng (1470) bởi ngài thủy tổ Hoàng Minh Hùng, trùng tu nhiều lần dưới triều Nguyễn.</p><p>Đình thờ Thành hoàng bổn xứ và các vị tiền hiền, là nơi tổ chức <b>lễ hội Kỳ Yên</b>. Kiến trúc nổi bật: bình phong đắp long mã, cặp trụ biểu có nghê chầu, mái cong trang trí <i>lưỡng long triều nguyệt</i> đắp sành sứ. <a href="dinh-lang.html">Xem hồ sơ →</a></p>' },
+    { k: ['cay thi', 'mieu', 'cay di san', '500 nam', 'khang chien', 'nuoi giau', 'cach mang'], src: 'Hồ sơ Miếu Cây Thị PT-MT-001',
+      a: '<p><b>Miếu Cây Thị</b> gắn với cây thị cổ thụ <b>hơn 500 năm tuổi</b>, được Hội Bảo vệ Thiên nhiên và Môi trường Việt Nam công nhận là <b>Cây Di sản Việt Nam</b>.</p><p>Trong kháng chiến chống Pháp và chống Mỹ, hốc cây từng là nơi <b>nuôi giấu cán bộ cách mạng</b>. Bộ rễ sần sùi ôm trọn ngôi miếu nhỏ rêu phong tạo nên hình ảnh không thể nhầm lẫn. <a href="mieu-cay-thi.html">Xem hồ sơ →</a></p>' },
+    { k: ['chua', 'phuoc buu', 'phat giao', 'tam quan'], src: 'Hồ sơ Chùa PT-CC-001',
+      a: '<p><b>Chùa Phước Bửu</b> là ngôi cổ tự lâu đời, phục vụ đời sống tâm linh Phật giáo của dân làng từ hàng trăm năm nay.</p><p>Chùa nổi bật với <b>cổng tam quan</b> rêu phong, chính điện mái ngói liệt trầm mặc, hệ khung gỗ mộc mạc cùng tượng thờ, hoành phi câu đối cổ. <a href="chua-phuoc-buu.html">Xem hồ sơ →</a></p>' },
+    { k: ['60 phut', '1 gio', 'mot gio', 'lo trinh', 'tham quan', 'goi y', 'di dau', 'tour', 'hanh trinh', 'nen di'], src: 'Sơ đồ điểm tham quan',
+      a: '<p>Lộ trình <b>5 điểm di sản trong ~60 phút</b> (đi bộ, khép kín):</p><ul><li><b>0′ – Cổng làng & Nhà đón tiếp:</b> qua cầu sông Ô Lâu, nhận thông tin chung.</li><li><b>10′ – Cụm nhà rường ven sông:</b> R05 (Lương Thanh Bạch), R06 (Lê Thị Hoa).</li><li><b>20′ – Lò gốm D06:</b> xem lò sấp, quy trình làm gốm, trải nghiệm nặn gốm.</li><li><b>35′ – Trung tâm làng:</b> nhà rường R09–R11, ghé Miếu Cây Thị.</li><li><b>45′ – Đình làng D04</b> bên hồ Hà Trì, rồi <b>Chùa Phước Bửu D01</b> phía Tây Bắc.</li><li><b>60′ – Trở về cổng</b> theo trục đường bờ Tây.</li></ul><p>Xem trên <a href="ban-do-so.html#lo-trinh">Bản đồ số</a>.</p>' },
+    { k: ['ma dinh danh', 'ma pt', 'pt-', 'qr', 'ma qr'], src: 'Hệ thống mã định danh',
+      a: '<p>Mỗi di sản có một mã định danh thống nhất:</p><ul><li><b>PT-NR-001</b> – Nhà rường cổ</li><li><b>PT-DL-001</b> – Đình làng</li><li><b>PT-MT-001</b> – Miếu Cây Thị</li><li><b>PT-CC-001</b> – Chùa Phước Bửu</li><li><b>PT-GM-001</b> – Gốm Phước Tích</li></ul><p>Mã QR trên mỗi trang hồ sơ trỏ thẳng tới trang đó.</p>' },
+    { k: ['ai', 'nhan dien', 'quet', 'camera', 'hoat dong the nao', 'cong nghe'], src: 'Về hệ thống',
+      a: '<p>Trang <a href="ai-nhan-dien.html">Nhận diện di tích</a> giúp bạn biết mình đang đứng trước di tích nào – ảnh chỉ xử lý ngay trên máy bạn, không gửi đi đâu.</p><p>Bạn chỉ cần hướng camera vào công trình hoặc hiện vật gốm (hay tải ảnh lên), hệ thống đối chiếu với ảnh tư liệu của làng và gợi ý hồ sơ di tích phù hợp.</p>' },
+    { k: ['xin chao', 'chao', 'hello', 'hi ban'], src: null,
+      a: '<p>Xin chào! Bạn muốn tìm hiểu về <b>kiến trúc nhà rường</b>, <b>gốm tiến cung</b>, <b>lịch sử làng</b> hay cần <b>lộ trình tham quan</b>?</p>' },
+    { k: ['cam on', 'thank'], src: null, a: '<p>Rất vui được đồng hành cùng bạn khám phá Phước Tích! 🌿</p>' },
+  ];
+  KB.forEach(e => (e.k = e.k.map(norm)));
+
+  const answer = q => {
+    const t = ` ${norm(q).replace(/[^\w\s-]/g, ' ')} `;
+    let best = null, score = 0;
+    for (const e of KB) {
+      // khớp theo ranh giới từ để "om"/"ai" không khớp nhầm bên trong từ khác
+      const s = e.k.reduce((acc, kw) => acc + (t.includes(` ${kw} `) || (kw.length > 3 && t.includes(kw)) ? kw.split(' ').length + 1 : 0), 0);
+      if (s > score) { score = s; best = e; }
+    }
+    return best || { a: '<p>Xin lỗi, câu hỏi này <b>chưa có trong kho tư liệu đã kiểm duyệt</b> của mình nên mình không trả lời để tránh đưa thông tin sai. 🙏</p><p>Bạn thử hỏi về: lịch sử lập làng, tên gọi, nhà rường, gốm tiến cung, đình làng, Miếu Cây Thị, chùa Phước Bửu hoặc lộ trình tham quan nhé.</p>', src: null };
+  };
+  window.PT_CHAT_ANSWER = answer; // dùng cho kiểm thử
+
+  const SUGGEST = [
+    'Vì sao gốm Phước Tích được chọn tiến cung triều Nguyễn?',
+    'Nhà rường cổ Phước Tích có điểm gì khác biệt?',
+    'Làng cổ Phước Tích được thành lập vào năm nào, bởi ai?',
+    'Gợi ý cho mình lộ trình tham quan 5 điểm di sản trong 60 phút.',
+    'Tên làng thay đổi qua các thời kỳ thế nào?',
+    'Cây thị di sản bao nhiêu tuổi?',
+  ];
+  const WELCOME = 'Chào bạn ghé làng! Mình trả lời dựa trên tư liệu về làng cổ Phước Tích – ngôi làng hơn 500 năm tuổi bên dòng Ô Lâu. Bạn muốn tìm hiểu về kiến trúc nhà rường, bí quyết làm gốm tiến cung hay lịch sử hình thành làng cổ?';
+
+  document.querySelectorAll('[data-chat]').forEach(root => {
+    const count = +root.dataset.chat || 4;
+    root.className = 'chat';
+    root.innerHTML = `
+      <div class="chat-head"><img src="assets/logo.webp" alt=""><div><b>Hỏi đáp cùng làng</b><small>Trả lời từ tư liệu làng cổ Phước Tích</small></div>${root.dataset.close !== undefined ? '<button type="button" class="x" data-close aria-label="Đóng hỏi đáp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' : ''}</div>
+      <div class="chat-log" aria-live="polite"></div>
+      <div class="chips">${SUGGEST.slice(0, count).map(s => `<button type="button">${s}</button>`).join('')}</div>
+      <form class="chat-form"><label class="sr-only" for="q-${count}">Câu hỏi</label>
+        <input id="q-${count}" autocomplete="off" maxlength="300" placeholder="Bạn muốn hỏi gì về làng?">
+        <button aria-label="Gửi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></form>`;
+    const log = root.querySelector('.chat-log'), input = root.querySelector('input');
+    const add = (html, me, src) => {
+      const m = document.createElement('div');
+      m.className = 'msg' + (me ? ' me' : '');
+      m.innerHTML = `<div class="av">${me ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>' : '<img src="assets/logo.webp" alt="">'}</div><div class="bubble">${html}${src ? `<span class="src">Nguồn: ${src}</span>` : ''}</div>`;
+      log.appendChild(m); log.scrollTop = log.scrollHeight;
+      return m;
+    };
+    const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const ask = q => {
+      q = q.trim(); if (!q) return;
+      add(`<p>${esc(q)}</p>`, true);
+      const typing = add('<span class="typing"><span></span><span></span><span></span></span>');
+      setTimeout(() => { typing.remove(); const r = answer(q); add(r.a, false, r.src); }, 550);
+    };
+    add(`<p>${WELCOME}</p>`);
+    root.querySelector('.chips').addEventListener('click', e => { if (e.target.tagName === 'BUTTON') ask(e.target.textContent); });
+    root.querySelector('form').addEventListener('submit', e => { e.preventDefault(); ask(input.value); input.value = ''; });
+  });
+})();

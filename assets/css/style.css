@@ -431,3 +431,52 @@ body.scrolled .fab:not(:hover):not(:focus-visible) .fab-tip{opacity:0}
 .code-badge{width:88px;height:88px;font-size:.78rem;line-height:1.25}
 .site-img .chip{width:82px;height:82px;font-size:.74rem}
 .field-soot [style*="--muted"]{color:#bfb3a5!important}
+/* tour.html */
+.tour-jump{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--line)}
+.tour-jump a{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:16px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ash)}
+.tour-jump a:hover{background:var(--slip)}
+.tour-jump b{font:700 1.15rem var(--f-head);color:var(--clay-d)}
+.tour-jump span{grid-column:1;font-size:.95rem;color:var(--ash-2)}
+.tour-jump em{grid-column:2;grid-row:1/3;align-self:center;font-style:normal;font-weight:600;white-space:nowrap}
+.tour{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:start}
+.tour-kind{font-weight:600;font-size:.95rem;color:var(--clay-d);margin-bottom:.4em}
+.field-clay .tour-kind{color:var(--slip);opacity:.85}
+.tour h3{font:700 1.15rem var(--f-head);margin:1.4em 0 .5em}
+.steps{margin:0;padding-left:1.3em}
+.steps li{margin:.45em 0;padding-left:.3em}
+.steps li::marker{font-family:var(--f-head);font-weight:700;color:var(--clay)}
+.field-clay .steps li::marker{color:var(--slip)}
+.tour-img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);margin-bottom:20px}
+.price caption{text-align:left;font-size:.9rem;padding-bottom:8px;color:inherit;opacity:.85}
+.price td:nth-child(2){font-weight:700}
+.field-clay .price th,.field-clay .price td{border-color:rgba(245,239,229,.28);color:var(--slip)}
+.tour-incl{font-size:.92rem;margin-top:14px;opacity:.9}
+.school-head img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r)}
+.progs{margin-top:44px;border-top:1px solid rgba(245,239,229,.2)}
+.prog{border-bottom:1px solid rgba(245,239,229,.2)}
+.prog summary{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;padding:20px 4px;cursor:pointer;list-style:none}
+.prog summary::-webkit-details-marker{display:none}
+.prog summary:hover .prog-name{color:var(--clay-l)}
+.prog-n{font:700 2rem/1 var(--f-head);color:var(--clay-l)}
+.prog-name{font:700 1.25rem/1.3 var(--f-head);color:var(--slip)}
+.prog-price{font-weight:700;color:var(--slip);text-align:right;white-space:nowrap}
+.prog-price small{display:block;font-weight:400;font-size:.8rem;opacity:.75}
+.prog[open] .prog-name{color:var(--clay-l)}
+.prog-body{display:grid;grid-template-columns:1.3fr .7fr;gap:48px;padding:4px 4px 32px}
+.sched{margin:0}
+.sched div{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:8px 0;border-top:1px solid rgba(245,239,229,.1)}
+.sched dt{font-weight:700;color:var(--clay-l);font-variant-numeric:tabular-nums}
+.sched dd{margin:0}
+.prog-gets h3{font:700 1.1rem var(--f-head);color:var(--slip);margin:0 0 .5em}
+.prog-gets ul{padding-left:1.1em;margin:0}
+.prog-gets li{margin:.4em 0}
+.prog-fee{margin-top:14px;font-weight:600;color:var(--slip)}
+.school-note{margin-top:28px;font-size:.95rem;opacity:.85}
+.contact-lg{list-style:none;padding:0;margin:20px 0;display:grid;gap:12px;font-size:1.05rem}
+.contact-lg svg{width:20px;height:20px;margin-top:3px}
+@media (max-width:900px){
+  .tour,.prog-body{grid-template-columns:1fr;gap:28px}
+  .prog summary{grid-template-columns:auto 1fr;gap:6px 16px}
+  .prog-price{grid-column:2;text-align:left}
+  .prog-price small{display:inline;margin-left:4px}
+}

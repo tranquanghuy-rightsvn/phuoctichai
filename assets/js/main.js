@@ -38,6 +38,7 @@
           <ul class="dd">${H.map(h => `<li><a href="${h.slug}"${cur(h.slug)}><span class="dot" style="background:${h.color}"></span>${h.short}</a></li>`).join('')}</ul>
         </li>
         <li><a href="ban-do-so.html"${cur('ban-do-so.html')}>Sơ đồ làng</a></li>
+        <li><a href="tour.html"${cur('tour.html')}>Tour</a></li>
         <li><a href="ai-nhan-dien.html"${cur('ai-nhan-dien.html')}>Nhận diện di tích</a></li>
         <li><a href="tro-ly-ai.html"${cur('tro-ly-ai.html')}>Hỏi đáp</a></li>
         <li class="nav-cta"><a class="btn btn-primary btn-sm" href="${dirUrl}" target="_blank" rel="noopener">${I.route}Đường về làng</a></li>
@@ -54,7 +55,6 @@
   const footer = document.getElementById('site-footer');
   if (footer) {
     footer.className = 'site-footer';
-    // shortcut: liên hệ là thông tin mẫu cho bản demo, thay bằng số/email thật của Ban quản lý khi có
     footer.innerHTML = `
     <div class="wrap">
       <div class="foot-grid">
@@ -65,19 +65,20 @@
         <div><h4>Đi dạo trong làng</h4><ul>
           <li><a href="gioi-thieu.html">Chuyện làng xưa</a></li>
           <li><a href="ban-do-so.html">Sơ đồ & lộ trình</a></li>
+          <li><a href="tour.html">Tour tham quan</a></li>
           <li><a href="ai-nhan-dien.html">Nhận diện di tích</a></li>
           <li><a href="tro-ly-ai.html">Hỏi đáp cùng làng</a></li>
         </ul></div>
         <div><h4>Di tích</h4><ul>${H.map(h => `<li><a href="${h.slug}">${h.short}</a></li>`).join('')}</ul></div>
         <div><h4>Liên hệ</h4><ul class="contact">
           <li>${I.route}<span>Làng cổ Phước Tích, phường Phong Dinh, thành phố Huế</span></li>
-          <li>${I.phone}<a href="tel:+842343886688">0234 388 6688</a></li>
-          <li>${I.mail}<a href="mailto:lienhe@huongxuaphuoctich.vn">lienhe@huongxuaphuoctich.vn</a></li>
-          <li>${I.clock}<span>Mở cửa 7:00 – 17:30 hằng ngày</span></li>
+          <li>${I.phone}<a href="tel:+84326470591">032.647.0591</a></li>
+          <li>${I.mail}<a href="mailto:langcophuoctich2013@gmail.com">langcophuoctich2013@gmail.com</a></li>
+          <li>${I.clock}<a href="tour.html#dat-tour">Đặt tour tham quan</a></li>
           <li>${I.fb}<a href="https://www.facebook.com/search/top?q=l%C3%A0ng%20c%E1%BB%95%20Ph%C6%B0%E1%BB%9Bc%20T%C3%ADch" target="_blank" rel="noopener">Làng cổ Phước Tích</a></li>
         </ul></div>
       </div>
-      <div class="copy"><span>© ${new Date().getFullYear()} Hương Xưa Làng Cổ Phước Tích.</span><span>Ảnh: nhóm dự án, cộng đồng làng và báo chí (dùng cho bản trình diễn). Thông tin liên hệ là dữ liệu mẫu.</span></div>
+      <div class="copy"><span>© ${new Date().getFullYear()} Hương Xưa Làng Cổ Phước Tích.</span><span>Ảnh: nhóm dự án, cộng đồng làng và báo chí (dùng cho bản trình diễn).</span></div>
     </div>`;
   }
 

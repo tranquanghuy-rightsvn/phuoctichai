@@ -41,7 +41,7 @@
       a: '<p><b>Miếu Cây Thị</b> gắn với cây thị cổ thụ <b>hơn 500 năm tuổi</b>, được Hội Bảo vệ Thiên nhiên và Môi trường Việt Nam công nhận là <b>Cây Di sản Việt Nam</b>.</p><p>Trong kháng chiến chống Pháp và chống Mỹ, hốc cây từng là nơi <b>nuôi giấu cán bộ cách mạng</b>. Bộ rễ sần sùi ôm trọn ngôi miếu nhỏ rêu phong tạo nên hình ảnh không thể nhầm lẫn. <a href="mieu-cay-thi.html">Xem hồ sơ →</a></p>' },
     { k: ['chua', 'phuoc buu', 'phat giao', 'tam quan'], src: 'Hồ sơ Chùa PT-CC-001',
       a: '<p><b>Chùa Phước Bửu</b> là ngôi cổ tự lâu đời, phục vụ đời sống tâm linh Phật giáo của dân làng từ hàng trăm năm nay.</p><p>Chùa nổi bật với <b>cổng tam quan</b> rêu phong, chính điện mái ngói liệt trầm mặc, hệ khung gỗ mộc mạc cùng tượng thờ, hoành phi câu đối cổ. <a href="chua-phuoc-buu.html">Xem hồ sơ →</a></p>' },
-    { k: ['60 phut', '1 gio', 'mot gio', 'lo trinh', 'tham quan', 'goi y', 'di dau', 'tour', 'hanh trinh', 'nen di'], src: 'Sơ đồ điểm tham quan',
+    { k: ['60 phut', '1 gio', 'mot gio', 'lo trinh', 'tham quan', 'goi y', 'di dau', 'hanh trinh', 'nen di'], src: 'Sơ đồ điểm tham quan',
       a: '<p>Lộ trình <b>5 điểm di sản trong ~60 phút</b> (đi bộ, khép kín):</p><ul><li><b>0′ – Cổng làng & Nhà đón tiếp:</b> qua cầu sông Ô Lâu, nhận thông tin chung.</li><li><b>10′ – Cụm nhà rường ven sông:</b> R05 (Lương Thanh Bạch), R06 (Lê Thị Hoa).</li><li><b>20′ – Lò gốm D06:</b> xem lò sấp, quy trình làm gốm, trải nghiệm nặn gốm.</li><li><b>35′ – Trung tâm làng:</b> nhà rường R09–R11, ghé Miếu Cây Thị.</li><li><b>45′ – Đình làng D04</b> bên hồ Hà Trì, rồi <b>Chùa Phước Bửu D01</b> phía Tây Bắc.</li><li><b>60′ – Trở về cổng</b> theo trục đường bờ Tây.</li></ul><p>Xem trên <a href="ban-do-so.html#lo-trinh">Bản đồ số</a>.</p>' },
     { k: ['ma dinh danh', 'ma pt', 'pt-', 'qr', 'ma qr'], src: 'Hệ thống mã định danh',
       a: '<p>Mỗi di sản có một mã định danh thống nhất:</p><ul><li><b>PT-NR-001</b> – Nhà rường cổ</li><li><b>PT-DL-001</b> – Đình làng</li><li><b>PT-MT-001</b> – Miếu Cây Thị</li><li><b>PT-CC-001</b> – Chùa Phước Bửu</li><li><b>PT-GM-001</b> – Gốm Phước Tích</li></ul><p>Mã QR trên mỗi trang hồ sơ trỏ thẳng tới trang đó.</p>' },
@@ -50,6 +50,16 @@
     { k: ['xin chao', 'chao', 'hello', 'hi ban'], src: null,
       a: '<p>Xin chào! Bạn muốn tìm hiểu về <b>kiến trúc nhà rường</b>, <b>gốm tiến cung</b>, <b>lịch sử làng</b> hay cần <b>lộ trình tham quan</b>?</p>' },
     { k: ['cam on', 'thank'], src: null, a: '<p>Rất vui được đồng hành cùng bạn khám phá Phước Tích! 🌿</p>' },
+    { k: ['tour', 'chuong trinh tham quan', 'gia tour', 'bao nhieu tien', 'gia ve', 've vao', 'chi phi', 'nua ngay', 'mot ngay', '2 ngay', 'hai ngay', 'nghi dem', 'o lai'], src: 'Tờ rơi chương trình tham quan của làng',
+      a: '<p>Làng có 3 tour cho du khách, giá mỗi khách giảm khi đoàn đông:</p><ul><li><b>Nửa ngày – Cảm nhận làng di sản</b> (2 giờ): 690.000 đ (1 khách) đến 240.000 đ (từ 16 khách).</li><li><b>Một ngày – Cùng vào bếp với người dân</b> (6 giờ): 1.210.000 đ đến 250.000 đ.</li><li><b>2 ngày 1 đêm – Khám phá làng di sản</b>: 2.030.000 đ đến 489.000 đ.</li></ul><p>Tour nào cũng được mượn xe đạp miễn phí và tặng một món gốm. <a href="tour.html">Xem lịch trình và bảng giá</a></p>' },
+    { k: ['hoc sinh', 'nha truong', 'truong hoc', 've nguon', 'ngoai khoa', 'tre em', 'cap 1', 'cap 2', 'cap 3', 'hoc tap'], src: 'Tờ rơi tour học tập về nguồn',
+      a: '<p>Có 5 chương trình học tập về nguồn một ngày (8:00–16:00) cho học sinh cấp 1, 2, 3:</p><ul><li>01 – Di tích Chăm Pa và làm bánh Phu Thê: 85.000 đ</li><li>02 – Làm thợ gốm: 95.000 đ</li><li>03 – Bịt mắt nấu cơm niêu: 78.000 đ</li><li>04 – Nghề gốm và bịt mắt đập om: 119.000 đ</li><li>05 – Nhà rường và bịt mắt bắt vịt: 130.000 đ</li></ul><p>Giá tính cho mỗi học sinh, có bữa trưa do các chị phụ nữ làng nấu. <a href="tour.html#hoc-sinh">Xem lịch từng chương trình</a></p>' },
+    { k: ['lien he', 'so dien thoai', 'sdt', 'hotline', 'email', 'dat tour', 'dat cho', 'goi dien', 'dang ky'], src: 'Tờ rơi chương trình tham quan của làng',
+      a: '<p>Bạn liên hệ làng cổ Phước Tích qua:</p><ul><li>Điện thoại: <a href="tel:+84326470591">032.647.0591</a></li><li>Email: <a href="mailto:langcophuoctich2013@gmail.com">langcophuoctich2013@gmail.com</a></li></ul><p>Các tour đều đón khách tại Nhà đón tiếp khách du lịch gần cổng làng. Đoàn học sinh nên đặt trước ít nhất một tuần.</p>' },
+    { k: ['trai nghiem', 'lam banh', 'phu the', 'banh uot', 'bit mat', 'nau com nieu', 'dap om', 'bat vit', 'di thuyen', 'xe dap', 'nau an', 'di cho', 'tro choi', 'my xuyen', 'trong cay'], src: 'Tờ rơi chương trình tham quan của làng',
+      a: '<p>Ở Phước Tích bạn có thể:</p><ul><li>Nặn gốm cùng thợ làng bên lò gốm</li><li>Đi chợ quê và nấu cơm cùng người dân</li><li>Làm bánh Phu Thê, bánh ướt</li><li>Đi thuyền trên sông Ô Lâu, đạp xe sang làng mộc Mỹ Xuyên</li><li>Chơi trò dân gian: bịt mắt nấu cơm niêu, đập om, bắt vịt, kéo co</li><li>Trồng cây xanh lưu niệm</li></ul><p>Các trải nghiệm này nằm trong <a href="tour.html">các tour của làng</a>.</p>' },
+    { k: ['bo suu tap', 'le trong dien', 'suu tap gom', 'gom co', 'trung bay'], src: 'Tờ rơi chương trình tham quan của làng',
+      a: '<p>Bộ sưu tập gốm của <b>ông Lê Trọng Diễn</b> lưu giữ đồ gốm Phước Tích từ xưa đến nay. Đây là điểm dừng trong hầu hết các tour, trước khi khách sang lò gốm tự tay làm gốm. <a href="gom-phuoc-tich.html">Hồ sơ gốm Phước Tích</a></p>' },
   ];
   KB.forEach(e => (e.k = e.k.map(norm)));
 
@@ -61,7 +71,7 @@
       const s = e.k.reduce((acc, kw) => acc + (t.includes(` ${kw} `) || (kw.length > 3 && t.includes(kw)) ? kw.split(' ').length + 1 : 0), 0);
       if (s > score) { score = s; best = e; }
     }
-    return best || { a: '<p>Xin lỗi, câu hỏi này <b>chưa có trong kho tư liệu đã kiểm duyệt</b> của mình nên mình không trả lời để tránh đưa thông tin sai. 🙏</p><p>Bạn thử hỏi về: lịch sử lập làng, tên gọi, nhà rường, gốm tiến cung, đình làng, Miếu Cây Thị, chùa Phước Bửu hoặc lộ trình tham quan nhé.</p>', src: null };
+    return best || { a: '<p>Xin lỗi, câu hỏi này <b>chưa có trong kho tư liệu đã kiểm duyệt</b> của mình nên mình không trả lời để tránh đưa thông tin sai.</p><p>Bạn thử hỏi về: lịch sử lập làng, tên gọi, nhà rường, gốm tiến cung, đình làng, Miếu Cây Thị, chùa Phước Bửu hoặc lộ trình tham quan nhé.</p>', src: null };
   };
   window.PT_CHAT_ANSWER = answer; // dùng cho kiểm thử
 
@@ -72,6 +82,8 @@
     'Gợi ý cho mình lộ trình tham quan 5 điểm di sản trong 60 phút.',
     'Tên làng thay đổi qua các thời kỳ thế nào?',
     'Cây thị di sản bao nhiêu tuổi?',
+    'Làng có những tour nào, giá bao nhiêu?',
+    'Có chương trình cho học sinh không?',
   ];
   const WELCOME = 'Chào bạn ghé làng! Mình trả lời dựa trên tư liệu về làng cổ Phước Tích – ngôi làng hơn 500 năm tuổi bên dòng Ô Lâu. Bạn muốn tìm hiểu về kiến trúc nhà rường, bí quyết làm gốm tiến cung hay lịch sử hình thành làng cổ?';
 

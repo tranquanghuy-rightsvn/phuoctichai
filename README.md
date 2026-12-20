@@ -3,13 +3,19 @@
 Website tĩnh (HTML/CSS/JS thuần, không cần build).
 
 ## Chạy thử
-AI nhận diện cần chạy qua HTTP (không mở trực tiếp file://):
+Trang dùng URL không đuôi `.html` (ví dụ `/tour`, `/nha-ruong`), nên cần máy chủ có hỗ trợ, không mở trực tiếp file://:
 
 ```bash
 cd website
-python3 -m http.server 8000
-# mở http://localhost:8000
+python3 serve.py
+# mở http://localhost:8765
 ```
+
+Khi đưa lên mạng:
+- **Apache / hosting cPanel:** file `.htaccess` đã có sẵn.
+- **Vercel:** file `vercel.json` (`cleanUrls`) đã có sẵn.
+- **Netlify, GitHub Pages:** tự hỗ trợ, không cần cấu hình.
+- **Nginx:** thêm `try_files $uri $uri.html $uri/ =404;` vào khối `location /`.
 Camera điện thoại và "Vị trí của tôi" chỉ chạy trên **https** (hoặc localhost). Có thể deploy lên GitHub Pages / Netlify / Vercel bằng cách upload nguyên thư mục.
 
 ## Các trang

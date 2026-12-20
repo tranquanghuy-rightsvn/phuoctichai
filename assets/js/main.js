@@ -1,9 +1,9 @@
 /* Header, footer, menu, gallery/lightbox, QR, video — dùng chung mọi trang */
 (() => {
-  const page = location.pathname.split('/').pop() || 'index.html';
+  const page = location.pathname.split('/').pop().replace(/\.html$/, '') || 'index';
   const H = window.HERITAGE || [];
   const cur = href => (href === page ? ' aria-current="page"' : '');
-  const isHeritagePage = page === 'ho-so-di-san.html' || H.some(h => h.slug === page);
+  const isHeritagePage = page === 'ho-so-di-san' || H.some(h => h.slug === page);
 
   const I = {
     burger: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
@@ -25,22 +25,22 @@
     header.innerHTML = `
     <a class="skip" href="#main">Bỏ qua điều hướng</a>
     <div class="wrap nav">
-      <a class="brand" href="index.html" aria-label="Trang chủ Hương Xưa Làng Cổ Phước Tích">
+      <a class="brand" href="./" aria-label="Trang chủ Hương Xưa Làng Cổ Phước Tích">
         <img src="assets/logo.webp" alt="" width="52" height="52">
         <span><b>Hương Xưa Làng Cổ</b><small>Phước Tích · bên dòng Ô Lâu</small></span>
       </a>
       <button class="burger" aria-label="Mở menu" aria-expanded="false" aria-controls="menu">${I.burger}</button>
       <ul class="menu" id="menu">
-        <li><a href="index.html"${cur('index.html')}>Trang chủ</a></li>
-        <li><a href="gioi-thieu.html"${cur('gioi-thieu.html')}>Làng xưa</a></li>
+        <li><a href="./"${cur('index')}>Trang chủ</a></li>
+        <li><a href="gioi-thieu"${cur('gioi-thieu')}>Làng xưa</a></li>
         <li class="has-dd">
-          <a href="ho-so-di-san.html"${isHeritagePage ? ' aria-current="page"' : ''}>Di tích</a>
+          <a href="ho-so-di-san"${isHeritagePage ? ' aria-current="page"' : ''}>Di tích</a>
           <ul class="dd">${H.map(h => `<li><a href="${h.slug}"${cur(h.slug)}><span class="dot" style="background:${h.color}"></span>${h.short}</a></li>`).join('')}</ul>
         </li>
-        <li><a href="ban-do-so.html"${cur('ban-do-so.html')}>Sơ đồ làng</a></li>
-        <li><a href="tour.html"${cur('tour.html')}>Tour</a></li>
-        <li><a href="ai-nhan-dien.html"${cur('ai-nhan-dien.html')}>Nhận diện di tích</a></li>
-        <li><a href="tro-ly-ai.html"${cur('tro-ly-ai.html')}>Hỏi đáp</a></li>
+        <li><a href="ban-do-so"${cur('ban-do-so')}>Sơ đồ làng</a></li>
+        <li><a href="tour"${cur('tour')}>Tour</a></li>
+        <li><a href="ai-nhan-dien"${cur('ai-nhan-dien')}>Nhận diện di tích</a></li>
+        <li><a href="tro-ly-ai"${cur('tro-ly-ai')}>Hỏi đáp</a></li>
         <li class="nav-cta"><a class="btn btn-primary btn-sm" href="${dirUrl}" target="_blank" rel="noopener">${I.route}Đường về làng</a></li>
       </ul>
     </div>`;
@@ -63,18 +63,18 @@
           <p>Ngôi làng gốm hơn 500 năm tuổi trong khúc uốn sông Ô Lâu. Di tích Kiến trúc Nghệ thuật cấp Quốc gia từ năm 2009.</p>
         </div>
         <div><h4>Đi dạo trong làng</h4><ul>
-          <li><a href="gioi-thieu.html">Chuyện làng xưa</a></li>
-          <li><a href="ban-do-so.html">Sơ đồ & lộ trình</a></li>
-          <li><a href="tour.html">Tour tham quan</a></li>
-          <li><a href="ai-nhan-dien.html">Nhận diện di tích</a></li>
-          <li><a href="tro-ly-ai.html">Hỏi đáp cùng làng</a></li>
+          <li><a href="gioi-thieu">Chuyện làng xưa</a></li>
+          <li><a href="ban-do-so">Sơ đồ & lộ trình</a></li>
+          <li><a href="tour">Tour tham quan</a></li>
+          <li><a href="ai-nhan-dien">Nhận diện di tích</a></li>
+          <li><a href="tro-ly-ai">Hỏi đáp cùng làng</a></li>
         </ul></div>
         <div><h4>Di tích</h4><ul>${H.map(h => `<li><a href="${h.slug}">${h.short}</a></li>`).join('')}</ul></div>
         <div><h4>Liên hệ</h4><ul class="contact">
           <li>${I.route}<span>Làng cổ Phước Tích, phường Phong Dinh, thành phố Huế</span></li>
           <li>${I.phone}<a href="tel:+84326470591">032.647.0591</a></li>
           <li>${I.mail}<a href="mailto:langcophuoctich2013@gmail.com">langcophuoctich2013@gmail.com</a></li>
-          <li>${I.clock}<a href="tour.html#dat-tour">Đặt tour tham quan</a></li>
+          <li>${I.clock}<a href="tour#dat-tour">Đặt tour tham quan</a></li>
           <li>${I.fb}<a href="https://www.facebook.com/search/top?q=l%C3%A0ng%20c%E1%BB%95%20Ph%C6%B0%E1%BB%9Bc%20T%C3%ADch" target="_blank" rel="noopener">Làng cổ Phước Tích</a></li>
         </ul></div>
       </div>
@@ -83,7 +83,7 @@
   }
 
   // Nút hỏi đáp nổi – con dấu làng góc phải, có trên mọi trang (trừ trang Hỏi đáp)
-  if (page !== 'tro-ly-ai.html') {
+  if (page !== 'tro-ly-ai') {
     const fab = document.createElement('button');
     fab.className = 'fab'; fab.type = 'button';
     fab.setAttribute('aria-expanded', 'false'); fab.setAttribute('aria-controls', 'chat-pop');

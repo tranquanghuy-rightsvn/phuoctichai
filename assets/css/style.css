@@ -480,3 +480,4 @@ body.scrolled .fab:not(:hover):not(:focus-visible) .fab-tip{opacity:0}
   .prog-price{grid-column:2;text-align:left}
   .prog-price small{display:inline;margin-left:4px}
 }
+.prog-img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:3px;margin-bottom:20px}

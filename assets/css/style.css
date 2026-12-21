@@ -481,3 +481,4 @@ body.scrolled .fab:not(:hover):not(:focus-visible) .fab-tip{opacity:0}
   .prog-price small{display:inline;margin-left:4px}
 }
 .prog-img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:3px;margin-bottom:20px}
+@media (min-width:1081px) and (max-width:1240px){.menu a{padding:10px 8px;font-size:.9rem}.brand b{font-size:1.1rem}}

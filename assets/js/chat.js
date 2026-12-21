@@ -91,7 +91,7 @@
     const count = +root.dataset.chat || 4;
     root.className = 'chat';
     root.innerHTML = `
-      <div class="chat-head"><img src="/assets/logo.webp" alt=""><div><b>Hỏi đáp cùng làng</b><small>Trả lời từ tư liệu làng cổ Phước Tích</small></div>${root.dataset.close !== undefined ? '<button type="button" class="x" data-close aria-label="Đóng hỏi đáp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' : ''}</div>
+      <div class="chat-head"><img src="/assets/logo.webp" alt=""><div><b>Trợ lý AI</b><small>Trả lời từ tư liệu làng cổ Phước Tích</small></div>${root.dataset.close !== undefined ? '<button type="button" class="x" data-close aria-label="Đóng trợ lý AI"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' : ''}</div>
       <div class="chat-log" aria-live="polite"></div>
       <div class="chips">${SUGGEST.slice(0, count).map(s => `<button type="button">${s}</button>`).join('')}</div>
       <form class="chat-form"><label class="sr-only" for="q-${count}">Câu hỏi</label>

@@ -40,7 +40,7 @@
         <li><a href="/ban-do-so/"${cur('/ban-do-so/')}>Bản đồ số</a></li>
         <li><a href="/tour/"${cur('/tour/')}>Tour</a></li>
         <li><a href="/ai-nhan-dien/"${cur('/ai-nhan-dien/')}>Nhận diện AI</a></li>
-        <li><a href="/tro-ly-ai/"${cur('/tro-ly-ai/')}>Hỏi đáp</a></li>
+        <li><a href="/tro-ly-ai/"${cur('/tro-ly-ai/')}>Trợ lý AI</a></li>
         <li class="nav-cta"><a class="btn btn-primary btn-sm" href="${dirUrl}" target="_blank" rel="noopener">${I.route}Đường về làng</a></li>
       </ul>
     </div>`;
@@ -67,7 +67,7 @@
           <li><a href="/ban-do-so/">Bản đồ số & lộ trình</a></li>
           <li><a href="/tour/">Tour tham quan</a></li>
           <li><a href="/ai-nhan-dien/">Nhận diện AI</a></li>
-          <li><a href="/tro-ly-ai/">Hỏi đáp cùng làng</a></li>
+          <li><a href="/tro-ly-ai/">Trợ lý AI</a></li>
         </ul></div>
         <div><h4>Di tích</h4><ul>${H.map(h => `<li><a href="${h.slug}">${h.short}</a></li>`).join('')}</ul></div>
         <div><h4>Liên hệ</h4><ul class="contact">
@@ -82,14 +82,14 @@
     </div>`;
   }
 
-  // Nút hỏi đáp nổi – con dấu làng góc phải, có trên mọi trang (trừ trang Hỏi đáp)
+  // Nút trợ lý AI nổi – con dấu làng góc phải, có trên mọi trang (trừ trang Trợ lý AI)
   if (page !== '/tro-ly-ai/') {
     const fab = document.createElement('button');
     fab.className = 'fab'; fab.type = 'button';
     fab.setAttribute('aria-expanded', 'false'); fab.setAttribute('aria-controls', 'chat-pop');
-    fab.innerHTML = '<span class="fab-tip">Hỏi chuyện làng</span><span class="fab-seal"><img src="/assets/logo.webp" alt=""></span><span class="sr-only">Mở hỏi đáp cùng làng</span>';
+    fab.innerHTML = '<span class="fab-tip">Hỏi trợ lý AI</span><span class="fab-seal"><img src="/assets/logo.webp" alt=""></span><span class="sr-only">Mở trợ lý AI</span>';
     const pop = document.createElement('div');
-    pop.className = 'chat-pop'; pop.id = 'chat-pop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Hỏi đáp cùng làng');
+    pop.className = 'chat-pop'; pop.id = 'chat-pop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Trợ lý AI');
     pop.innerHTML = '<div data-chat="4" data-close></div>';
     document.body.append(pop, fab);
     const toggle = open => {

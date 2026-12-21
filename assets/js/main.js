@@ -25,9 +25,9 @@
     header.innerHTML = `
     <a class="skip" href="#main">Bỏ qua điều hướng</a>
     <div class="wrap nav">
-      <a class="brand" href="/" aria-label="Trang chủ Hương Xưa Làng Cổ Phước Tích">
+      <a class="brand" href="/" aria-label="Trang chủ Phước Tích AI Heritage">
         <img src="/assets/logo.webp" alt="" width="52" height="52">
-        <span><b>Hương Xưa Làng Cổ</b><small>Phước Tích · bên dòng Ô Lâu</small></span>
+        <span><b>Phước Tích AI Heritage</b><small>Di sản Phước Tích AI</small></span>
       </a>
       <button class="burger" aria-label="Mở menu" aria-expanded="false" aria-controls="menu">${I.burger}</button>
       <ul class="menu" id="menu">
@@ -37,9 +37,9 @@
           <a href="/ho-so-di-san/"${isHeritagePage ? ' aria-current="page"' : ''}>Di tích</a>
           <ul class="dd">${H.map(h => `<li><a href="${h.slug}"${cur(h.slug)}><span class="dot" style="background:${h.color}"></span>${h.short}</a></li>`).join('')}</ul>
         </li>
-        <li><a href="/ban-do-so/"${cur('/ban-do-so/')}>Sơ đồ làng</a></li>
+        <li><a href="/ban-do-so/"${cur('/ban-do-so/')}>Bản đồ số</a></li>
         <li><a href="/tour/"${cur('/tour/')}>Tour</a></li>
-        <li><a href="/ai-nhan-dien/"${cur('/ai-nhan-dien/')}>Nhận diện di tích</a></li>
+        <li><a href="/ai-nhan-dien/"${cur('/ai-nhan-dien/')}>Nhận diện AI</a></li>
         <li><a href="/tro-ly-ai/"${cur('/tro-ly-ai/')}>Hỏi đáp</a></li>
         <li class="nav-cta"><a class="btn btn-primary btn-sm" href="${dirUrl}" target="_blank" rel="noopener">${I.route}Đường về làng</a></li>
       </ul>
@@ -59,14 +59,14 @@
     <div class="wrap">
       <div class="foot-grid">
         <div>
-          <div class="foot-brand"><img src="/assets/logo.webp" alt="" width="64" height="64"><b>Hương Xưa Làng Cổ<br>Phước Tích</b></div>
+          <div class="foot-brand"><img src="/assets/logo.webp" alt="" width="64" height="64"><b>Phước Tích<br>AI Heritage</b></div>
           <p>Ngôi làng gốm hơn 500 năm tuổi trong khúc uốn sông Ô Lâu. Di tích Kiến trúc Nghệ thuật cấp Quốc gia từ năm 2009.</p>
         </div>
         <div><h4>Đi dạo trong làng</h4><ul>
           <li><a href="/gioi-thieu/">Chuyện làng xưa</a></li>
-          <li><a href="/ban-do-so/">Sơ đồ & lộ trình</a></li>
+          <li><a href="/ban-do-so/">Bản đồ số & lộ trình</a></li>
           <li><a href="/tour/">Tour tham quan</a></li>
-          <li><a href="/ai-nhan-dien/">Nhận diện di tích</a></li>
+          <li><a href="/ai-nhan-dien/">Nhận diện AI</a></li>
           <li><a href="/tro-ly-ai/">Hỏi đáp cùng làng</a></li>
         </ul></div>
         <div><h4>Di tích</h4><ul>${H.map(h => `<li><a href="${h.slug}">${h.short}</a></li>`).join('')}</ul></div>
@@ -78,7 +78,7 @@
           <li>${I.fb}<a href="https://www.facebook.com/search/top?q=l%C3%A0ng%20c%E1%BB%95%20Ph%C6%B0%E1%BB%9Bc%20T%C3%ADch" target="_blank" rel="noopener">Làng cổ Phước Tích</a></li>
         </ul></div>
       </div>
-      <div class="copy"><span>© ${new Date().getFullYear()} Hương Xưa Làng Cổ Phước Tích.</span><span>Ảnh: nhóm dự án, cộng đồng làng và báo chí (dùng cho bản trình diễn).</span></div>
+      <div class="copy"><span>© ${new Date().getFullYear()} Phước Tích AI Heritage.</span><span>Ảnh: nhóm dự án, cộng đồng làng và báo chí (dùng cho bản trình diễn).</span></div>
     </div>`;
   }
 

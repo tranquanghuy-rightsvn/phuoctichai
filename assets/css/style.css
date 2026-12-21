@@ -99,14 +99,14 @@ section.alt{background:var(--raw-2)}
 
 /* ---------- Hero (trang chủ): ảnh tràn toàn màn ---------- */
 .hero{padding:0;min-height:calc(100svh - 76px);display:flex;align-items:flex-end;color:var(--slip);background:var(--soot) center/cover no-repeat;isolation:isolate}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(33,27,23,0) 35%,rgba(33,27,23,.85));z-index:-1}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(33,27,23,.35),rgba(33,27,23,0) 22%,rgba(33,27,23,.2) 45%,rgba(33,27,23,.88)),linear-gradient(90deg,rgba(33,27,23,.55),rgba(33,27,23,0) 60%);z-index:-1}
 .hero .wrap{padding-bottom:72px;width:100%}
 .hero h1{color:var(--slip);max-width:13ch;margin-bottom:.3em}
-.hero p{max-width:56ch;font-size:1.1rem;color:#efe6da}
+.hero p{max-width:56ch;font-size:1.1rem;color:#efe6da;text-shadow:0 1px 8px rgba(0,0,0,.35)}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .hero .btn-ghost{color:var(--slip)}
 .hero .btn-ghost:hover{background:var(--slip);color:var(--soot);border-color:var(--slip)}
-.hero-credit{position:absolute;right:24px;bottom:18px;font-size:.8rem;color:#d8cdbf;z-index:1}
+.hero-credit{position:absolute;right:24px;bottom:18px;font-size:.8rem;color:#efe6da;text-shadow:0 1px 3px rgba(0,0,0,.6);z-index:1}
 
 /* ---------- Page hero (trang con) ---------- */
 .page-hero{padding:150px 0 64px;background:var(--soot) center/cover no-repeat;color:var(--slip);isolation:isolate}

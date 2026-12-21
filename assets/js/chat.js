@@ -46,7 +46,7 @@
     { k: ['ma dinh danh', 'ma pt', 'pt-', 'qr', 'ma qr'], src: 'Hệ thống mã định danh',
       a: '<p>Mỗi di sản có một mã định danh thống nhất:</p><ul><li><b>PT-NR-001</b> – Nhà rường cổ</li><li><b>PT-DL-001</b> – Đình làng</li><li><b>PT-MT-001</b> – Miếu Cây Thị</li><li><b>PT-CC-001</b> – Chùa Phước Bửu</li><li><b>PT-GM-001</b> – Gốm Phước Tích</li></ul><p>Mã QR trên mỗi trang hồ sơ trỏ thẳng tới trang đó.</p>' },
     { k: ['ai', 'nhan dien', 'quet', 'camera', 'hoat dong the nao', 'cong nghe'], src: 'Về hệ thống',
-      a: '<p>Trang <a href="/ai-nhan-dien/">Nhận diện di tích</a> giúp bạn biết mình đang đứng trước di tích nào – ảnh chỉ xử lý ngay trên máy bạn, không gửi đi đâu.</p><p>Bạn chỉ cần hướng camera vào công trình hoặc hiện vật gốm (hay tải ảnh lên), hệ thống đối chiếu với ảnh tư liệu của làng và gợi ý hồ sơ di tích phù hợp.</p>' },
+      a: '<p>Trang <a href="/ai-nhan-dien/">Nhận diện AI</a> giúp bạn biết mình đang đứng trước di tích nào – ảnh chỉ xử lý ngay trên máy bạn, không gửi đi đâu.</p><p>Bạn chỉ cần hướng camera vào công trình hoặc hiện vật gốm (hay tải ảnh lên), hệ thống đối chiếu với ảnh tư liệu của làng và gợi ý hồ sơ di tích phù hợp.</p>' },
     { k: ['xin chao', 'chao', 'hello', 'hi ban'], src: null,
       a: '<p>Xin chào! Bạn muốn tìm hiểu về <b>kiến trúc nhà rường</b>, <b>gốm tiến cung</b>, <b>lịch sử làng</b> hay cần <b>lộ trình tham quan</b>?</p>' },
     { k: ['cam on', 'thank'], src: null, a: '<p>Rất vui được đồng hành cùng bạn khám phá Phước Tích! 🌿</p>' },

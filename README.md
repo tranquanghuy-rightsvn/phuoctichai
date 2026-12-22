@@ -28,7 +28,7 @@ Camera điện thoại và "Vị trí của tôi" chỉ chạy trên **https** (
 ## Cập nhật dữ liệu
 Toàn bộ dữ liệu di sản nằm ở `assets/js/data.js`:
 - **GPS**: điền `gps: [16.xxxxxx, 107.xxxxxx]` cho từng di tích (đang `null` → hiện "Đang đo thực địa").
-- **Video**: điền `video: 'ID_YouTube'` (đang `null` → hiện khung "Đang cập nhật").
+- **Video**: clip .mp4 + ảnh bìa .webp cùng tên trong `assets/video/`, điền `video: '/assets/video/ten.mp4'` (`null` → hiện khung "Đang cập nhật"). Clip tổng quan dùng ở trang Giới thiệu.
 - **Ảnh**: thêm file `.webp` vào `assets/img/` theo quy ước `PT-XX-001_NN.webp` rồi tăng số trong `gallery`.
 - Vị trí ghim trên sơ đồ: `map: { x, y }` tính theo % ảnh `so-do-tham-quan.webp`.
 

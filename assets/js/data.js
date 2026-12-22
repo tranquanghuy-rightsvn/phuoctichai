@@ -1,5 +1,5 @@
 /* Dữ liệu di sản dùng chung cho mọi trang.
-   Khi có tọa độ GPS đo thực địa / link YouTube: điền vào gps & video bên dưới, các trang tự cập nhật. */
+   Khi có tọa độ GPS đo thực địa / clip mới: điền vào gps & video (đường dẫn .mp4 trong /assets/video/) bên dưới, các trang tự cập nhật. */
 const IMG = '/assets/img/';
 const range = (code, nums) => nums.map(n => `${IMG}${code}_${String(n).padStart(2, '0')}.webp`);
 const n = (a, b, skip = []) => Array.from({ length: b - a + 1 }, (_, i) => a + i).filter(x => !skip.includes(x));
@@ -16,7 +16,7 @@ window.HERITAGE = [
     refs: range('PT-NR-001', [1, 2, 6, 11, 14, 15, 19, 20, 22, 7, 13]),
     quick: `${IMG}PT-NR-001_17.webp`,
     map: { x: 54.9, y: 60.6, label: 'Cụm nhà rường R09–R11' },
-    gps: [16.63716, 107.31134], video: 'https://www.youtube.com/watch?v=Id_cRHvweRU',
+    gps: [16.63716, 107.31134], video: '/assets/video/nha-ruong.mp4',
   },
   {
     code: 'PT-DL', id: 'PT-DL-001', slug: '/dinh-lang/', name: 'Đình làng Phước Tích', short: 'Đình làng',
@@ -29,7 +29,7 @@ window.HERITAGE = [
     refs: range('PT-DL-001', [1, 2, 3]),
     quick: `${IMG}PT-DL-001_04.webp`,
     map: { x: 43.7, y: 47.1, label: 'D04 – bên hồ Hà Trì' },
-    gps: [16.63877, 107.30995], video: 'https://www.youtube.com/watch?v=X5W1pKhc_ME',
+    gps: [16.63877, 107.30995], video: '/assets/video/dinh-lang.mp4',
   },
   {
     code: 'PT-MT', id: 'PT-MT-001', slug: '/mieu-cay-thi/', name: 'Miếu cổ & Cây thị di sản', short: 'Miếu Cây Thị',
@@ -43,7 +43,7 @@ window.HERITAGE = [
     quick: `${IMG}PT-MT-001_04.webp`,
     // shortcut: sơ đồ gốc không đánh số D05, vị trí ghim là ước lượng — cập nhật khi có tọa độ thực địa
     map: { x: 46.5, y: 63.5, label: 'D05 – vị trí ước lượng', approx: true },
-    gps: [16.63682, 107.31030], video: 'https://www.youtube.com/watch?v=bWzINzsoPrM',
+    gps: [16.63682, 107.31030], video: '/assets/video/mieu-cay-thi.mp4',
   },
   {
     code: 'PT-CC', id: 'PT-CC-001', slug: '/chua-phuoc-buu/', name: 'Chùa cổ Phước Tích (Chùa Phước Bửu)', short: 'Chùa Phước Bửu',
@@ -56,7 +56,7 @@ window.HERITAGE = [
     refs: range('PT-CC-001', [1, 2]),
     quick: null,
     map: { x: 31.3, y: 39.1, label: 'D01 – phía Tây Bắc' },
-    gps: [16.63972, 107.30841], video: 'https://www.youtube.com/watch?v=GkQYsbU_DM8',
+    gps: [16.63972, 107.30841], video: null,
   },
   {
     code: 'PT-GM', id: 'PT-GM-001', slug: '/gom-phuoc-tich/', name: 'Gốm Phước Tích', short: 'Gốm Phước Tích',
@@ -69,7 +69,7 @@ window.HERITAGE = [
     refs: range('PT-GM-001', [3, 4, 8, 14, 17, 21, 22, 26, 2, 9]),
     quick: `${IMG}PT-GM-001_12.webp`,
     map: { x: 56, y: 72.2, label: 'D06 – Lò gốm ven sông' },
-    gps: [16.63578, 107.31147], video: 'https://www.youtube.com/watch?v=YUnYqPJxK4I',
+    gps: [16.63578, 107.31147], video: '/assets/video/gom.mp4',
   },
   {
     code: 'PT-LG', id: 'PT-LG-001', slug: '/lo-gom-ngo-xom/', name: 'Lò gốm cổ & Không gian làng', short: 'Lò gốm & Ngõ xóm',
@@ -79,11 +79,12 @@ window.HERITAGE = [
     en: 'The traditional “toad” kiln, ancient river wharves on the O Lau, shady village lanes and community festivals that form the soul of the old village.',
     ai: 'Nhận ra nhờ mái tranh hình chữ A che lò sấp và khung lò gạch đất nung – đặc trưng lò gốm cổ Phước Tích.',
     gallery: [`${IMG}PT-GM-001_06.webp`, `${IMG}PT-GM-001_27.webp`, `${IMG}PT-GM-001_07.webp`, `${IMG}PT-GM-001_18.webp`, `${IMG}ben-nuoc-1.webp`, `${IMG}ben-nuoc-2.webp`, `${IMG}web-xe-dap-nha-tranh.webp`, `${IMG}web-duong-ven-song.webp`, `${IMG}web-am-thuc-lang.webp`, ...range('PT-VH', n(1, 3)), `${IMG}PT-NR-001_18.webp`],
-    refs: [], quick: null, map: null, gps: [16.63590, 107.31160], video: 'https://www.youtube.com/watch?v=IWU6aZh93XQ',
+    refs: [], quick: null, map: null, gps: [16.63590, 107.31160], video: null,
   },
 ];
 
 // shortcut: tọa độ tính từ sơ đồ + 1 mốc Google Maps (Chùa Phước Bửu), sai số ~30m; thay bằng đo GPS thực địa khi có.
+window.VILLAGE_VIDEO = '/assets/video/lang-co.mp4';
 window.VILLAGE_GPS = [16.63806, 107.31028];
 window.MAP_START = { x: 22.3, y: 62.9, label: 'Cổng làng & Nhà đón tiếp' };
 // shortcut: thang đo hiệu chỉnh theo số liệu tài liệu (Đình làng cách cổng ~350m), thay bằng GPS thực khi có

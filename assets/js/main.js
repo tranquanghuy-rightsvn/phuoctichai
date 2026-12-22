@@ -161,14 +161,17 @@
     el.insertAdjacentHTML('afterend', `<p style="font-size:.8rem;color:var(--muted);text-align:center;margin:8px 0 0">Mã QR định danh ${el.dataset.qr} – quét để mở trang này</p>`);
   });
 
-  // Video thuyết minh: điền h.video (link YouTube) trong data.js
+  // Video thuyết minh: clip .mp4 của nhóm dự án (h.video trong data.js, hoặc data-src)
   document.querySelectorAll('[data-video]').forEach(el => {
-    const h = window.byCode(el.dataset.video);
-    el.style.backgroundImage = `url('${el.dataset.poster || h.cover}')`;
-    const id = h.video && (h.video.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/) || [])[1];
-    el.innerHTML = id
-      ? `<iframe src="https://www.youtube-nocookie.com/embed/${id}" title="Video thuyết minh ${h.name}" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`
-      : `<div><div class="play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div><b>Video thuyết minh: ${el.dataset.title || h.name}</b><br><span class="pending">Đang cập nhật</span></div>`;
+    const h = window.byCode(el.dataset.video) || {};
+    const src = el.dataset.src || h.video;
+    const title = el.dataset.title || h.name;
+    if (!src) {
+      el.style.backgroundImage = `url('${el.dataset.poster || h.cover}')`;
+      el.innerHTML = `<div><b>Video thuyết minh: ${title}</b><br><span class="pending">Đang cập nhật</span></div>`;
+      return;
+    }
+    el.innerHTML = `<video controls playsinline preload="none" poster="${src.replace(/\.mp4$/, '.webp')}" title="Video thuyết minh ${title}"><source src="${src}" type="video/mp4"></video>`;
   });
 
   // GPS: điền h.gps = [lat, lng] trong data.js

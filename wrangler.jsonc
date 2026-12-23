@@ -1,0 +1,20 @@
+// Worker "phuoctichai": phục vụ site tĩnh html/ + API trợ lý ảo /api/chat (worker/index.js).
+// Khóa Claude là secret, KHÔNG ghi vào đây: npx wrangler secret put ANTHROPIC_API_KEY
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "phuoctichai",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./html",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/api/*"]
+  },
+  // Mỗi địa chỉ IP tối đa 10 câu hỏi/phút, tránh bị spam tốn tiền API
+  "ratelimits": [
+    { "name": "CHAT_LIMIT", "namespace_id": "741951", "simple": { "limit": 10, "period": 60 } }
+  ],
+  "observability": { "enabled": true }
+}

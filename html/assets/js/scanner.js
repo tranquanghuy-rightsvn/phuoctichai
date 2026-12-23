@@ -1,31 +1,30 @@
-/* AI Scanner: MobileNet (TensorFlow.js) chạy trên trình duyệt, so khớp embedding với bộ ảnh thực địa (data.js → refs).
-   shortcut: k-NN trên ảnh tham chiếu, chưa huấn luyện riêng; khi có đủ ảnh gắn nhãn (≥50/lớp) nên huấn luyện mô hình riêng (Teachable Machine) và thay modelUrl. */
+/* AI Scanner: MobileNet (TensorFlow.js) chạy trên trình duyệt + bộ phân loại huấn luyện từ ảnh của làng (/assets/ai/model.json).
+   Dạy thêm: bỏ ảnh vào ai-refs/<MÃ>/ rồi chạy `npm run build:refs`. */
 (() => {
   const $ = s => document.querySelector(s);
   const vf = $('#viewfinder'), vfImg = $('#vf-img'), vfVideo = $('#vf-video'), vfLabel = $('#vf-label'), vfEmpty = $('#vf-empty');
   const status = $('#status'), result = $('#result');
-  const classes = window.HERITAGE.filter(h => h.refs.length);
-  const MIN_SIM = 0.5;
-  let model, refs = [], ready, stream;
+  const MODEL_URL = '/assets/ai/model.json';
+  let net, clf, ready, stream;
 
   const setStatus = t => (status.textContent = t);
   const loadImg = src => new Promise((ok, err) => { const i = new Image(); i.onload = () => ok(i); i.onerror = err; i.src = src; });
 
   const embed = el => tf.tidy(() => {
-    const e = model.infer(el, true).flatten();
+    const e = net.infer(el, true).flatten();
     return e.div(e.norm()).dataSync().slice();
   });
 
   const init = async () => {
     if (!window.tf || !window.mobilenet) throw new Error('Không tải được thư viện TensorFlow.js (kiểm tra kết nối mạng).');
-    setStatus('Đang chuẩn bị bộ ảnh đối chiếu của làng…');
-    model = await mobilenet.load({ version: 2, alpha: 1.0 });
-    const all = classes.flatMap(h => h.refs.map(src => ({ h, src })));
-    for (let i = 0; i < all.length; i++) {
-      setStatus(`Đang xem qua ảnh tư liệu ${i + 1}/${all.length}…`);
-      refs.push({ h: all[i].h, v: embed(await loadImg(all[i].src)) });
-    }
-    setStatus(`Đã sẵn sàng – ${classes.length} nhóm di tích, ${refs.length} ảnh đối chiếu. Hãy chọn một bức ảnh.`);
+    setStatus('Đang chuẩn bị bộ nhận diện của làng…');
+    const [m, res] = await Promise.all([mobilenet.load({ version: 2, alpha: 1.0 }), fetch(MODEL_URL)]);
+    if (!res.ok) throw new Error('Không tải được bộ nhận diện của làng. Hãy tải lại trang.');
+    const data = await res.json();
+    const decode = b64 => new Float32Array(Uint8Array.from(atob(b64), c => c.charCodeAt(0)).buffer);
+    net = m;
+    clf = { threshold: data.threshold, classes: data.codes.map((code, i) => ({ code, h: window.byCode(code), w: decode(data.weights[i]) })) };
+    setStatus('Đã sẵn sàng. Hãy chọn một bức ảnh.');
   };
   ready = init().catch(e => {
     setStatus(location.protocol === 'file:'
@@ -34,17 +33,13 @@
     throw e;
   });
 
+  // Điểm mỗi nhóm; nhóm không có hồ sơ (KHAC) nghĩa là "không phải di tích"
   const classify = el => {
     const q = embed(el);
-    const best = new Map();
-    for (const r of refs) {
-      let s = 0; for (let i = 0; i < q.length; i++) s += q[i] * r.v[i];
-      if (!best.has(r.h) || s > best.get(r.h)) best.set(r.h, s);
-    }
-    const arr = [...best].map(([h, s]) => ({ h, s }));
-    const ex = arr.map(a => Math.exp(a.s / 0.04)), sum = ex.reduce((a, b) => a + b, 0);
-    arr.forEach((a, i) => (a.p = ex[i] / sum));
-    return arr.sort((a, b) => b.p - a.p);
+    return clf.classes.map(({ h, w }) => {
+      let s = 0; for (let i = 0; i < q.length; i++) s += q[i] * w[i];
+      return { h, s };
+    }).sort((a, b) => b.s - a.s);
   };
 
   const show = (src, isVideo) => {
@@ -61,19 +56,23 @@
     await new Promise(r => setTimeout(r, Math.max(0, 1400 - (performance.now() - t0))));
     const ranked = classify(el), top = ranked[0];
     vf.classList.remove('scanning');
-    const known = top.s >= MIN_SIM;
-    const word = p => p >= .8 ? 'Rất giống' : p >= .5 ? 'Khá giống' : 'Hơi giống';
-    vfLabel.innerHTML = known ? `${top.h.name}<br><small>${word(top.p)}</small>` : 'Chưa nhận ra';
+    const known = top.h && top.s >= clf.threshold;
+    const word = s => s >= .75 ? 'Rất giống' : s >= .55 ? 'Khá giống' : 'Hơi giống';
+    const others = ranked.filter(a => a.h && a !== top && a.s >= .2).slice(0, 2);
+    const maybe = ranked[0].h ? ranked.filter(a => a.h && a.s >= .2).slice(0, 2) : [];
+    const links = list => list.map(a => `<a href="${a.h.slug}">${a.h.short}</a>`).join(', ');
+    vfLabel.innerHTML = known ? `${top.h.name}<br><small>${word(top.s)}</small>` : 'Chưa nhận ra';
     vfLabel.style.display = 'block';
     result.innerHTML = known ? `
       <span class="code-badge">${top.h.code}</span>
       <h3>${top.h.name}</h3>
-      <p class="match">${word(top.p)} với ảnh tư liệu của làng</p>
+      <p class="match">${word(top.s)} với ảnh tư liệu của làng</p>
       <p style="font-size:.95rem">${top.h.ai}</p>
       <a class="btn btn-primary" href="${top.h.slug}">Đọc hồ sơ di tích</a>
-      <p class="alts">Cũng có nét giống: ${ranked.slice(1, 3).map(a => a.h.short).join(', ')}</p>`
+      ${others.length ? `<p class="alts">Cũng có nét giống: ${links(others)}</p>` : ''}`
       : `<h3>Chưa nhận ra di tích nào</h3>
-      <p style="font-size:.95rem">Ảnh chưa giống với các di tích trong tư liệu của làng. Hãy chụp rõ toàn cảnh công trình hoặc hiện vật gốm, đủ sáng và thử lại.</p>`;
+      <p style="font-size:.95rem">Ảnh chưa giống với các di tích trong tư liệu của làng. Hãy chụp rõ toàn cảnh công trình hoặc hiện vật gốm, đủ sáng và thử lại.</p>
+      ${maybe.length ? `<p class="alts">Có thể là: ${links(maybe)}</p>` : ''}`;
     result.hidden = false;
     if (innerWidth < 900) result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   };
@@ -81,7 +80,7 @@
   // Ảnh mẫu thử nhanh
   const quick = $('#quick');
   const samples = [
-    ['PT-NR', 'Nhà rường'], ['PT-DL', 'Đình làng'], ['PT-MT', 'Cây thị'], ['PT-GM', 'Chum gốm'],
+    ['PT-NR', 'Nhà rường'], ['PT-DL', 'Đình làng'], ['PT-MT', 'Cây thị'], ['PT-GM', 'Chum gốm'], ['PT-LG', 'Lò gốm'],
   ].map(([c, label]) => ({ src: window.byCode(c).quick, label }));
   quick.innerHTML = samples.map((s, i) => `<button type="button" data-i="${i}" aria-label="Thử ảnh mẫu ${s.label}"><img src="${s.src}" alt=""><span>${s.label}</span></button>`).join('');
   quick.addEventListener('click', async e => {

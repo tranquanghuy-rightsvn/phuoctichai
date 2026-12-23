@@ -26,7 +26,7 @@
     <a class="skip" href="#main">Bỏ qua điều hướng</a>
     <div class="wrap nav">
       <a class="brand" href="/" aria-label="Trang chủ Phước Tích AI Heritage">
-        <img src="/assets/logo.webp" alt="" width="52" height="52">
+        <img src="/assets/logo.webp" alt="" width="64" height="64">
         <span><b>Phước Tích AI Heritage</b><small>Di sản Phước Tích AI</small></span>
       </a>
       <button class="burger" aria-label="Mở menu" aria-expanded="false" aria-controls="menu">${I.burger}</button>
@@ -59,7 +59,7 @@
     <div class="wrap">
       <div class="foot-grid">
         <div>
-          <div class="foot-brand"><img src="/assets/logo.webp" alt="" width="64" height="64"><b>Phước Tích<br>AI Heritage</b></div>
+          <div class="foot-brand"><img src="/assets/logo-tron.webp" alt="" width="64" height="64"><b>Phước Tích<br>AI Heritage</b></div>
           <p>Ngôi làng gốm hơn 500 năm tuổi trong khúc uốn sông Ô Lâu. Di tích Kiến trúc Nghệ thuật cấp Quốc gia từ năm 2009.</p>
         </div>
         <div><h4>Đi dạo trong làng</h4><ul>
@@ -87,7 +87,7 @@
     const fab = document.createElement('button');
     fab.className = 'fab'; fab.type = 'button';
     fab.setAttribute('aria-expanded', 'false'); fab.setAttribute('aria-controls', 'chat-pop');
-    fab.innerHTML = '<span class="fab-tip">Hỏi trợ lý AI</span><span class="fab-seal"><img src="/assets/logo.webp" alt=""></span><span class="sr-only">Mở trợ lý AI</span>';
+    fab.innerHTML = '<span class="fab-tip">Hỏi trợ lý AI</span><span class="fab-seal"><img src="/assets/logo-tron.webp" alt=""></span><span class="sr-only">Mở trợ lý AI</span>';
     const pop = document.createElement('div');
     pop.className = 'chat-pop'; pop.id = 'chat-pop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Trợ lý AI');
     pop.innerHTML = '<div data-chat="4" data-close></div>';

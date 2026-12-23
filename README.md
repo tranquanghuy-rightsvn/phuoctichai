@@ -1,25 +1,35 @@
 # Phước Tích AI Heritage – Hương Xưa Làng Cổ
 
-Website tĩnh (HTML/CSS/JS thuần, không cần build), toàn bộ nằm trong thư mục `html/`.
+Website tĩnh (HTML/CSS/JS thuần) trong thư mục `html/`, cộng một Cloudflare Worker nhỏ (`worker/`) cho trợ lý ảo dùng Claude Sonnet.
 
 ## Chạy thử
 Mỗi trang là một thư mục có `index.html`, nên URL có dạng `/tour/`, `/nha-ruong/` (có dấu `/` ở cuối) trên mọi hosting tĩnh, không cần cấu hình thêm. Không mở trực tiếp bằng file://:
 
 ```bash
-cd html
-python3 -m http.server 8765
-# mở http://localhost:8765
+npm install
+cp .dev.vars.example .dev.vars   # điền ANTHROPIC_API_KEY (file này không lên git)
+npm run dev                      # mở địa chỉ hiện ra trong terminal
 ```
 
+Không có khóa API thì mọi trang vẫn chạy; trợ lý ảo dùng câu trả lời soạn sẵn.
+
 Đường dẫn ảnh/CSS/JS bắt đầu bằng `/assets/`, nên trang cần đặt ở **gốc tên miền** (ví dụ `huongxuaphuoctich.vn/`, không phải `tenmien.vn/thu-muc-con/`).
-Camera điện thoại và "Vị trí của tôi" chỉ chạy trên **https** (hoặc localhost). Có thể deploy lên GitHub Pages / Netlify / Vercel bằng cách upload nội dung thư mục `html/` (đặt thư mục gốc/output là `html`).
+Camera điện thoại và "Vị trí của tôi" chỉ chạy trên **https** (hoặc localhost).
+
+## Deploy (Cloudflare Workers)
+```bash
+npx wrangler login
+npm run deploy
+npx wrangler secret put ANTHROPIC_API_KEY   # dán khóa khi được hỏi, chỉ cần làm một lần
+```
+Nên đặt hạn mức chi tiêu cho khóa trong Claude Console. Mỗi IP bị giới hạn 10 câu hỏi/phút (`wrangler.jsonc`).
 
 ## Các trang
 | File | Nội dung |
 |---|---|
 | index/ | Trang chủ tổng quan |
 | gioi-thieu/ | Lịch sử làng |
-| ai-nhan-dien/ | AI Scanner (TensorFlow.js MobileNet, chạy trên trình duyệt) |
+| ai-nhan-dien/ | Nhận diện di tích bằng ảnh (TensorFlow.js, chạy trên trình duyệt) |
 | ho-so-di-san/ | Danh mục hồ sơ |
 | nha-ruong / dinh-lang / mieu-cay-thi / chua-phuoc-buu / gom-phuoc-tich / lo-gom-ngo-xom (thư mục) | 6 hồ sơ chi tiết |
 | ban-do-so/ | Bản đồ số + lộ trình |
@@ -32,4 +42,12 @@ Toàn bộ dữ liệu di sản nằm ở `html/assets/js/data.js`:
 - **Ảnh**: thêm file `.webp` vào `html/assets/img/` theo quy ước `PT-XX-001_NN.webp` rồi tăng số trong `gallery`.
 - Vị trí ghim trên sơ đồ: `map: { x, y }` tính theo % ảnh `so-do-tham-quan.webp`.
 
-Câu trả lời của trợ lý ảo: `html/assets/js/chat.js` (mảng `KB`, từ khóa không dấu).
+## Trợ lý ảo
+- Tư liệu lấy từ nội dung các trang trong `html/` và mảng `KB` trong `html/assets/js/chat.js`. Sửa nội dung xong chạy `npm run build` (lệnh deploy tự chạy).
+- Cách trả lời, câu từ chối câu hỏi không liên quan: `worker/prompt.js`. Mô hình và giới hạn: `worker/index.js`.
+
+## Dạy AI nhận diện ảnh
+1. Bỏ ảnh chụp thực tế vào `ai-refs/<MÃ>/` (`PT-NR`, `PT-DL`, `PT-MT`, `PT-CC`, `PT-GM`, `PT-LG`; `KHAC` là ảnh không phải di tích).
+2. Chạy `npm run build:refs`: lệnh in độ chính xác và ghi `html/assets/ai/model.json`.
+
+Nên có khoảng 50 ảnh mỗi nhóm, chụp nhiều góc, nhiều thời điểm. Chùa Phước Bửu mới có 2 ảnh nên cần bổ sung trước.

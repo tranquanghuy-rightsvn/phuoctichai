@@ -1,8 +1,8 @@
-// Worker phục vụ site tĩnh html/ và API trợ lý ảo POST /api/chat (Claude Sonnet).
+// Worker phục vụ site tĩnh html/ và API trợ lý ảo POST /api/chat (Claude Haiku).
 import Anthropic from '@anthropic-ai/sdk';
 import { SYSTEM } from './prompt.js';
 
-const MODEL = 'claude-sonnet-5-6';
+const MODEL = 'claude-haiku-5-5';
 const MAX_BODY = 32_000;
 const MAX_QUESTION = 500;
 const MAX_REPLY = 4_000;
@@ -52,15 +52,12 @@ const chat = async (request, env) => {
   if (!messages) return json({ error: 'bad_request' }, 400);
 
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 1, timeout: 30_000 });
-  const stream = client.beta.messages.stream({
+  const stream = client.messages.stream({
     model: MODEL,
     max_tokens: 3000,
-    output_config: { effort: 'low' },
+    output_config: { effort: 'medium' },
     system: [{ type: 'text', text: SYSTEM, cache_control: { type: 'ephemeral' } }],
     messages,
-    // Nếu bộ lọc an toàn từ chối nhầm, API tự chuyển sang mô hình dự phòng
-    betas: ['server-side-fallback-2026-07-01'],
-    fallbacks: 'default',
   });
 
   const events = stream[Symbol.asyncIterator]();
@@ -81,6 +78,7 @@ const chat = async (request, env) => {
     console.error(JSON.stringify({ at: 'chat', status, error: e instanceof Error ? e.name : 'unknown' }));
     return json({ error: 'upstream' }, 502);
   }
+  // Haiku không có mô hình dự phòng: nếu bộ lọc an toàn từ chối thì trình duyệt dùng câu trả lời soạn sẵn
   if (first === null) return json({ error: 'no_answer' }, 502);
 
   const encoder = new TextEncoder();

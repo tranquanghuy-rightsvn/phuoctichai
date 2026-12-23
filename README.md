@@ -1,6 +1,6 @@
 # Phước Tích AI Heritage – Hương Xưa Làng Cổ
 
-Website tĩnh (HTML/CSS/JS thuần) trong thư mục `html/`, cộng một Cloudflare Worker nhỏ (`worker/`) cho trợ lý ảo dùng Claude Sonnet.
+Website tĩnh (HTML/CSS/JS thuần) trong thư mục `html/`, cộng một Cloudflare Worker nhỏ (`worker/`) cho trợ lý ảo dùng Claude Haiku.
 
 ## Chạy thử
 Mỗi trang là một thư mục có `index.html`, nên URL có dạng `/tour/`, `/nha-ruong/` (có dấu `/` ở cuối) trên mọi hosting tĩnh, không cần cấu hình thêm. Không mở trực tiếp bằng file://:

@@ -8,7 +8,7 @@
       a: '<p>Làng cổ Phước Tích được thành lập vào <b>năm 1470</b>, dưới triều vua <b>Lê Thánh Tông</b>.</p><p>Người khai canh là ngài thủy tổ <b>Hoàng Minh Hùng</b> (gốc ở Nghệ An), cùng các dòng họ tiên phong đến khai khẩn, lập nghiệp bên dòng sông Ô Lâu. Nghề gốm cũng ra đời gần như song hành với buổi đầu lập làng.</p>' },
     { k: ['ten goi', 'ten lang', 'phuc giang', 'hoang giang', 'doi ten', 'y nghia ten', 'tai sao goi'], src: 'Lịch sử làng cổ',
       a: '<p>Tên làng thay đổi qua ba thời kỳ:</p><ul><li><b>Phúc Giang</b> – tên ban đầu, nghĩa là “vùng đất phúc bên dòng sông”.</li><li><b>Hoàng Giang</b> – đổi tên dưới thời chúa Nguyễn.</li><li><b>Phước Tích</b> – chính thức từ triều vua Gia Long, hàm ý mong con cháu đời sau luôn <i>tích tụ phúc đức</i>, bình an và thịnh vượng.</li></ul>' },
-    { k: ['lang o dau', 'lang nam o dau', 'phuoc tich o dau', 'vi tri', 'dia chi', 'thuy bao', 'song o lau', 'dia the', 'phong dinh', 'phong hoa', 'phong dien', 'bao xa', 'cach hue', 'duong di', 'di the nao', 'cach di', 'den lang'], src: 'Lịch sử làng cổ',
+    { k: ['lang o dau', 'lang nam o dau', 'phuoc tich o dau', 'dia phuong nao', 'tinh nao', 'xa nao', 'huyen nao', 'phuong nao', 'thanh pho nao', 'vung nao', 'mien nao', 'vi tri', 'dia chi', 'thuy bao', 'song o lau', 'dia the', 'phong dinh', 'phong hoa', 'phong dien', 'bao xa', 'cach hue', 'duong di', 'di the nao', 'cach di', 'den lang'], src: 'Lịch sử làng cổ',
       a: '<p>Làng nằm bên dòng <b>sông Ô Lâu</b> hiền hòa, nay thuộc <b>phường Phong Dinh, thành phố Huế</b> (trước đây là xã Phong Hòa, huyện Phong Điền, tỉnh Thừa Thiên Huế), cách trung tâm Huế khoảng 40 km về phía Bắc theo Quốc lộ 1A.</p><p>Làng có địa thế <b>“thủy bao”</b> – sông bao bọc ba mặt – tạo nên không gian biệt lập, yên bình. Bạn có thể xem vị trí các điểm trên <a href="/ban-do-so/">Bản đồ số</a>.</p>' },
     { k: ['di tich quoc gia', 'cong nhan', 'xep hang', '2009', 'duong lam', 'cap quoc gia', 'danh hieu'], src: 'Hồ sơ Nhà rường PT-NR-001',
       a: '<p>Năm <b>2009</b>, làng cổ Phước Tích được Bộ Văn hóa, Thể thao và Du lịch xếp hạng <b>Di tích Kiến trúc Nghệ thuật cấp Quốc gia</b>.</p><p>Đây là ngôi làng cổ <b>thứ hai tại Việt Nam</b> (sau Đường Lâm – Hà Nội) được công nhận danh hiệu này, nhờ bảo tồn gần như nguyên vẹn kiến trúc nhà rường truyền thống cùng cảnh quan làng quê bên sông.</p>' },
@@ -75,7 +75,7 @@
       const s = e.k.reduce((acc, kw) => acc + (hit(kw) ? kw.split(' ').length + 1 : 0), 0);
       if (s > score) { score = s; best = e; }
     }
-    return best || { a: '<p>Xin lỗi, câu hỏi này <b>chưa có trong kho tư liệu đã kiểm duyệt</b> của mình nên mình không trả lời để tránh đưa thông tin sai.</p><p>Bạn thử hỏi về: lịch sử lập làng, tên gọi, nhà rường, gốm tiến cung, đình làng, Miếu Cây Thị, chùa Phước Bửu hoặc lộ trình tham quan nhé.</p>', src: null };
+    return best || { a: '<p>Trợ lý AI đang tạm gián đoạn nên mình chưa trả lời được câu này. Bạn thử hỏi lại sau ít phút, hoặc gọi làng qua số <a href="tel:+84326470591">032.647.0591</a> nhé.</p>', src: null };
   };
   window.PT_CHAT_ANSWER = answer; // dùng cho kiểm thử
 

@@ -189,3 +189,23 @@
     a.target = '_blank'; a.rel = 'noopener';
   });
 })();
+
+/* Gửi ảnh (img, canvas) cho Claude nhận diện: thu nhỏ còn 768px rồi gọi /api/vision.
+   Trả về { code, description, reason }; lỗi có e.status (429 = hết lượt trong phút này). */
+window.PT_LOOK = async el => {
+  const w = el.naturalWidth || el.width, h = el.naturalHeight || el.height, k = Math.min(1, 768 / Math.max(w, h));
+  const c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k));
+  const g = c.getContext('2d');
+  g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+  g.imageSmoothingQuality = 'high';
+  g.drawImage(el, 0, 0, c.width, c.height);
+  const res = await fetch('/api/vision', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ image: c.toDataURL('image/jpeg', 0.82).split(',')[1] }),
+    signal: AbortSignal.timeout(40000),
+  });
+  if (!res.ok) throw Object.assign(new Error(`vision ${res.status}`), { status: res.status });
+  return res.json();
+};

@@ -26,7 +26,7 @@
   <div class="wrap">
     <div class="sec-head">
       <h2>Chụp hoặc chọn một bức ảnh</h2>
-      <p class="lead">Hướng điện thoại về phía công trình hoặc hiện vật gốm, hay chọn ảnh có sẵn trong máy. Ảnh chỉ xử lý ngay trên máy bạn.</p>
+      <p class="lead">Hướng điện thoại về phía công trình hoặc hiện vật gốm, hay chọn ảnh có sẵn trong máy. Ảnh được thu nhỏ rồi gửi tới AI Claude của Anthropic để nhận diện, website không lưu lại ảnh. Đừng gửi ảnh có giấy tờ hay thông tin riêng tư.</p>
     </div>
     <div class="scanner">
       <div>
@@ -89,8 +89,6 @@
 document.getElementById('classes').innerHTML = HERITAGE.map(h =>
   `<li><b>${h.name}</b> – ${h.ai} <a href="${h.slug}">Xem hồ sơ</a></li>`).join('');
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js"></script>
 <script src="/assets/js/scanner.js"></script>
 </body>
 </html>

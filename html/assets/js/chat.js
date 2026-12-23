@@ -47,7 +47,7 @@
     { k: ['ma dinh danh', 'ma pt', 'pt-', 'qr', 'ma qr'], src: 'Hệ thống mã định danh',
       a: '<p>Mỗi di sản có một mã định danh thống nhất:</p><ul><li><b>PT-NR-001</b> – Nhà rường cổ</li><li><b>PT-DL-001</b> – Đình làng</li><li><b>PT-MT-001</b> – Miếu Cây Thị</li><li><b>PT-CC-001</b> – Chùa Phước Bửu</li><li><b>PT-GM-001</b> – Gốm Phước Tích</li></ul><p>Mã QR trên mỗi trang hồ sơ trỏ thẳng tới trang đó.</p>' },
     { k: ['tri tue nhan tao', 'nhan dien', 'quet', 'camera', 'hoat dong the nao', 'cong nghe'], src: 'Về hệ thống',
-      a: '<p>Trang <a href="/ai-nhan-dien/">Nhận diện AI</a> giúp bạn biết mình đang đứng trước di tích nào – ảnh chỉ xử lý ngay trên máy bạn, không gửi đi đâu.</p><p>Bạn chỉ cần hướng camera vào công trình hoặc hiện vật gốm (hay tải ảnh lên), hệ thống đối chiếu với ảnh tư liệu của làng và gợi ý hồ sơ di tích phù hợp.</p>' },
+      a: '<p>Trang <a href="/ai-nhan-dien/">Nhận diện AI</a> giúp bạn biết mình đang đứng trước di tích nào – ảnh được gửi tới AI Claude của Anthropic để nhận diện, website không lưu lại ảnh.</p><p>Bạn chỉ cần hướng camera vào công trình hoặc hiện vật gốm (hay tải ảnh lên), hệ thống đối chiếu với ảnh tư liệu của làng và gợi ý hồ sơ di tích phù hợp. Bạn cũng có thể gửi ảnh ngay trong khung chat.</p>' },
     { k: ['xin chao', 'chao', 'hello', 'hi ban'], src: null,
       a: '<p>Xin chào! Bạn muốn tìm hiểu về <b>kiến trúc nhà rường</b>, <b>gốm tiến cung</b>, <b>lịch sử làng</b> hay cần <b>lộ trình tham quan</b>?</p>' },
     { k: ['cam on', 'thank'], src: null, a: '<p>Rất vui được đồng hành cùng bạn khám phá Phước Tích! 🌿</p>' },
@@ -97,10 +97,12 @@
     root.innerHTML = `
       <div class="chat-head"><img src="/assets/logo-tron.webp" alt=""><div><b>Trợ lý AI</b><small>Trả lời từ tư liệu làng, có thể có sai sót</small></div>${root.dataset.close !== undefined ? '<button type="button" class="x" data-close aria-label="Đóng trợ lý AI"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' : ''}</div>
       <div class="chat-log" aria-live="polite"></div>
-      <form class="chat-form"><label class="sr-only" for="q-${count}">Câu hỏi</label>
-        <input id="q-${count}" autocomplete="off" maxlength="300" placeholder="Bạn muốn hỏi gì về làng?">
+      <form class="chat-form"><input type="file" accept="image/jpeg,image/png,image/webp" hidden>
+        <button type="button" class="pic" aria-label="Gửi ảnh để hỏi" title="Gửi ảnh để hỏi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+        <label class="sr-only" for="q-${count}">Câu hỏi</label>
+        <input class="q" id="q-${count}" autocomplete="off" maxlength="300" placeholder="Bạn muốn hỏi gì về làng?">
         <button aria-label="Gửi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></form>`;
-    const log = root.querySelector('.chat-log'), input = root.querySelector('input');
+    const log = root.querySelector('.chat-log'), input = root.querySelector('.q'), file = root.querySelector('[type=file]');
     const add = (html, me, src) => {
       const m = document.createElement('div');
       m.className = 'msg' + (me ? ' me' : '');
@@ -125,17 +127,39 @@
 
     const history = [];
     let busy = false;
-    const ask = async q => {
+    // photo: ảnh khách gửi. /api/vision nhận diện trước, rồi trợ lý trả lời dựa trên kết quả đó và tư liệu
+    const ask = async (q, photo) => {
       q = q.trim(); if (!q || busy) return;
       busy = true;
-      add(`<p>${esc(q)}</p>`, true);
+      const mine = add(`<p>${esc(q)}</p>`, true);
+      let sent = q, known = '';
       const typing = add('<span class="typing"><span></span><span></span><span></span></span>');
       let text = '', bubble;
+      if (photo) {
+        try {
+          const img = new Image();
+          img.src = URL.createObjectURL(photo);
+          img.alt = 'Ảnh bạn gửi'; img.className = 'shot';
+          await img.decode();
+          mine.querySelector('.bubble').prepend(img);
+          log.scrollTop = log.scrollHeight;
+          const r = await window.PT_LOOK(img);
+          known = r.code ? window.byCode(r.code).name : '';
+          sent = `[Ảnh khách gửi. Nhận diện: ${known || 'chưa nhận ra'}. Trong ảnh: ${r.description}] ${q}`;
+        } catch (e) {
+          typing.remove();
+          add(e.status === 429
+            ? '<p>Bạn gửi ảnh hơi nhanh, chờ khoảng một phút rồi gửi lại giúp mình nhé.</p>'
+            : '<p>Mình chưa xem được ảnh này. Bạn thử ảnh khác (JPG, PNG, WebP) hoặc dùng trang <a href="/ai-nhan-dien/">Nhận diện AI</a> nhé.</p>');
+          busy = false;
+          return;
+        }
+      }
       try {
         const res = await fetch('/api/chat', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ messages: [...history.slice(-8), { role: 'user', content: q }] }),
+          body: JSON.stringify({ messages: [...history.slice(-8), { role: 'user', content: sent }] }),
         });
         if (res.status === 429) {
           typing.remove();
@@ -153,11 +177,11 @@
           log.scrollTop = log.scrollHeight;
         }
         if (!text.trim()) throw new Error('empty');
-        history.push({ role: 'user', content: q }, { role: 'assistant', content: text.trim().slice(0, 4000) });
+        history.push({ role: 'user', content: sent }, { role: 'assistant', content: text.trim().slice(0, 4000) });
       } catch {
         typing.remove();
         if (bubble) bubble.insertAdjacentHTML('beforeend', '<p><i>Câu trả lời bị ngắt giữa chừng, bạn hỏi lại giúp mình nhé.</i></p>');
-        else { const r = answer(q); add(r.a, false, r.src); }
+        else { const r = answer(`${known} ${q}`); add(r.a, false, r.src); }
       } finally {
         busy = false;
       }
@@ -167,6 +191,14 @@
     log.insertAdjacentHTML('beforeend', `<div class="chips">${SUGGEST.slice(0, count).map(s => `<button type="button">${s}</button>`).join('')}</div>`);
     log.scrollTop = 0;
     root.querySelector('.chips').addEventListener('click', e => { if (e.target.tagName === 'BUTTON') ask(e.target.textContent); });
+    root.querySelector('.pic').addEventListener('click', () => { if (!busy) file.click(); });
+    file.addEventListener('change', () => {
+      const f = file.files[0];
+      file.value = '';
+      if (!f || busy) return;
+      ask(input.value || 'Đây là gì?', f);
+      input.value = '';
+    });
     root.querySelector('form').addEventListener('submit', e => { e.preventDefault(); if (busy) return; ask(input.value); input.value = ''; });
   });
 })();

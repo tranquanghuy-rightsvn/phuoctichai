@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "wrangler dev",
     "build": "node scripts/build-knowledge.mjs",
-    "build:refs": "node scripts/build-refs.mjs",
+    "build:refs": "node scripts/build-refs.mjs && node scripts/build-vision-refs.mjs",
     "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
